@@ -720,3 +720,6 @@ html body #footer_group1.sg8-nl form.footer_newsletter{width:100%!important;max-
 html body #footer_group1.sg8-nl .element_general_contact_new{width:auto!important;max-width:none!important;margin:0!important;box-sizing:border-box;justify-content:center}
 html body #footer_group1.sg8-nl .wrap_contact_title1,html body #footer_group1.sg8-nl .wrap_contact_title2{text-align:center!important}
 html body #footer_group1.sg8-nl .contact_title1,html body #footer_group1.sg8-nl .contact_title2{text-align:center!important;width:auto!important;float:none!important}
+/* the real black stripe: the old Konimbo header's black background bar (::after) stayed on screen */
+html.sg8-on #bg_header::after,html.sg8-on #bg_header::before,html.sg8-on #bg_header.sticky::after{display:none!important;content:none!important;background:none!important}
+html body #footer_group1.sg8-nl .wrap_checkbox{justify-content:center!important;width:100%!important}
