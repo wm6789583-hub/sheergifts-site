@@ -30,11 +30,11 @@ function header(active){
  var top=document.createElement('div');top.className='sg8 sg8-top';
  top.innerHTML='<header class="hd"><div class="w row">'
  +'<button class="burger" id="sg8Open" aria-label="תפריט"><svg class="i"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
- +'<a class="logo" href="/" aria-label="שיר מתנות, לדף הבית"><img src="'+IMG+'logo-mark-light.svg" alt="Sheer Gifts שיר מתנות"><span>מקום אחד, אלפי פריטים<small>מרדכי אנילביץ 8, בני ברק</small></span></a>'
+ +'<a class="logo" href="/" aria-label="שיר מתנות, לדף הבית"><div class="lm"><img src="'+IMG+'logo-mark-light.svg" alt="Sheer Gifts שיר מתנות"><i class="tg">מקום אחד, אלפי פריטים</i></div><span>מקום אחד, אלפי פריטים<small>מרדכי אנילביץ 8, בני ברק</small></span></a>'
  +'<form class="srch" action="/search/" method="get" role="search"><input name="q" value="'+esc(q)+'" placeholder="מה תרצו למצוא?" aria-label="חיפוש באתר"><button aria-label="חיפוש">'+ico('search')+'</button></form>'
  +'<div class="tools"><a class="tl wide" href="/#corp">'+ico('biz')+'מתנות לעסקים</a><a class="tl" href="/#visit">'+ico('pin')+'החנות</a><a class="tl" href="/contact">'+ico('phone')+'צור קשר</a><a class="tl cart" href="'+CART+'">'+ico('cart')+'עגלה<i data-c hidden>0</i></a></div>'
  +'</div><nav class="cats" aria-label="מחלקות"><div class="w">'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'" class="'+(k===active?'on ':'')+(k==='holidays'?'hot':'')+'">'+d.t+'</a>'}).join('')+'</div></nav></header>'
- +'<div class="drawer" id="sg8Drawer"><nav aria-label="תפריט נייד"><img src="'+IMG+'logo-mark-dark.svg" alt="שיר מתנות" style="height:64px;margin:4px auto 12px">'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'">'+ico(k)+d.t+'</a>'}).join('')+'<a href="/#corp">'+ico('biz')+'מתנות לעסקים</a><a href="/contact">'+ico('phone')+'צור קשר</a><a href="'+CART+'">'+ico('cart')+'לעגלה</a></nav></div>';
+ +'<div class="drawer" id="sg8Drawer"><nav aria-label="תפריט נייד"><img src="'+IMG+'logo-mark-dark.svg" alt="שיר מתנות" style="height:64px;margin:4px auto 6px"><p class="tg" style="text-align:center;margin:0 0 12px">מקום אחד, אלפי פריטים</p>'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'">'+ico(k)+d.t+'</a>'}).join('')+'<a href="/#corp">'+ico('biz')+'מתנות לעסקים</a><a href="/contact">'+ico('phone')+'צור קשר</a><a href="'+CART+'">'+ico('cart')+'לעגלה</a></nav></div>';
  var sp=document.createElement('div');sp.innerHTML=SPRITE;document.body.insertBefore(sp.firstChild,document.body.firstChild);
  var w=$('#wrapper')||document.body.firstChild;
  w.parentNode.insertBefore(top,w);
@@ -108,7 +108,7 @@ function category(){
  var sortUrl=function(v){var u=new URL(location.href);u.searchParams.delete('page');if(v)u.searchParams.set('order',v);else u.searchParams.delete('order');return u.pathname+u.search};
  var img=search?IMG+'10.webp':(D?IMG+'dh-'+D.k+'.webp':IMG+'10.webp');
  var crumbList=search?[['/','דף הבית'],['','חיפוש']]:bc;
- var lead=search?(total||list.length)+' מוצרים שמתאימים לחיפוש':(D&&!sub&&D.id===id?D.line:(total?total+' מוצרים במחלקה':''));
+ var lead=search?'מוצרים שמתאימים לחיפוש':(D&&!sub&&D.id===id?D.line:'');
  var box=document.createElement('div');box.className='sg8 sg8-cat';
  box.innerHTML='<div class="w">'+crumbs(crumbList)
   +'<section class="dh"><img src="'+img+'" alt=""><div class="t">'+(D&&!search?'<span class="ic">'+ico(D.k)+'</span>':'')+'<small>'+esc(search?'חיפוש באתר':(D?D.t:'שיר מתנות'))+'</small><h1>'+esc(title)+'</h1>'+(lead?'<p>'+esc(lead)+'</p>':'')+'</div></section>'
@@ -124,7 +124,7 @@ function category(){
  var main=$('#main')||$('#bg_middle');main.insertBefore(box,main.firstChild);
  var grid=$('#sg8Grid'),more=$('#sg8More'),next=cur+1,busy=false;
  function draw(){
-  $('#sg8Count').innerHTML='<b>'+fmt(total||list.length)+'</b> מוצרים';
+  $('#sg8Count').innerHTML='';
   if(!list.length){grid.innerHTML='';more.innerHTML='<div class="empty" style="width:100%"><h2>לא מצאנו מוצרים כאלה</h2><p>'+(search?'נסו מילה אחרת, או כתבו לנו ונבדוק מה יש בחנות.':'כתבו לנו ונבדוק מה יש בחנות.')+'</p><a href="https://wa.me/97235700922">לשאול בוואטסאפ</a></div>';return}
   grid.innerHTML=list.map(function(p){return card(p,null,p.c)}).join('');
   more.innerHTML=next<=last?'<span>מוצגים '+list.length+(total?' מתוך '+fmt(total):'')+'</span><button id="sg8MoreB">להציג עוד</button>':'';
