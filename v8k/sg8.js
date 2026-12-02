@@ -202,7 +202,7 @@ function item(){
    /* a second click on the chosen card cancels it (so "no wrap" is always possible) */
    var was=false;l.addEventListener('mousedown',function(){was=i.checked});l.addEventListener('touchstart',function(){was=i.checked},{passive:true});
    l.addEventListener('click',function(e){if(was&&e.target===i){i.checked=false;was=false;i.dispatchEvent(new Event('change',{bubbles:true}))}})})}
- else if(mp){var gl=document.createElement('div');gl.className='giftline';gl.innerHTML='<span class="c">'+ico('designed')+'</span><b>אריזת מתנה וכרטיס ברכה</b><small>את נוסח הברכה כותבים בעגלה</small>';box.appendChild(gl)}
+ else if(mp){var gl=document.createElement('div');gl.className='giftline';gl.innerHTML='<span class="c">'+ico('card')+'</span><b>כרטיס ברכה בכתב יד</b><small>את נוסח הברכה כותבים בעגלה</small>';box.appendChild(gl)}
  /* the store's quantity box shows 0 until used; show 1 like the real starting amount */
  setInterval(function(){$$('#sg8Box .amount_feed input').forEach(function(i){if(document.activeElement!==i&&(i.value==='0'||i.value===''))i.value='1'})},400);
  /* full-size photo for the big image (the store's "large" is only 375px wide) */
