@@ -663,3 +663,16 @@ html.sg8-order .cartTable_wrap_img img,html.sg8-order .cartTable .col1 img{posit
 html.sg8-order #order_show_order_summery:before,html.sg8-order #order_show_order_form:before{content:none!important;display:none!important}
 html.sg8-order .paymentNum{display:none!important}
 html.sg8-order .cartTable{table-layout:auto!important}
+/* checkout: one clean field per choice (native select), tidy coupon */
+html.sg8-order #selectsHook>label{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;height:auto!important;width:100%!important}
+html.sg8-order #selectsHook>label>.title{width:auto!important}
+html.sg8-order #selectsHook>label>a.select{display:none!important}
+html.sg8-order #selectsHook>label>select{display:block!important;position:static!important;opacity:1!important;width:100%!important;height:50px!important;border:1.5px solid var(--line)!important;border-radius:12px!important;padding:0 14px!important;background:#fff!important;font:500 16px Heebo,sans-serif!important;color:var(--text)!important;-webkit-appearance:auto;appearance:auto;cursor:pointer;margin:0!important;max-width:none!important}
+html.sg8-order #selectsHook>label>select:focus{outline:0;border-color:var(--gold)!important}
+html.sg8-order #city-picker .konimbo-ui__search-select__container{width:100%!important;height:auto!important}
+html.sg8-order #city-picker .konimbo-ui__search-select__value-container{width:100%!important;box-sizing:border-box;cursor:pointer}
+html.sg8-order .cart_coupon_field{height:auto!important;display:flex!important;align-items:center;gap:8px}
+html.sg8-order .cart_coupon_with_email_toggle_link,html.sg8-order span.cart_coupon_text.cart_coupon_email_field,html.sg8-order #selectsHook>p:has(.self_pickup){display:none!important}
+html.sg8-order .cart_coupon_link{display:block!important}
+html.sg8-order #check_coupon_link{display:inline-flex!important;width:auto!important;align-items:center;height:40px;padding:0 18px;border-radius:10px;border:1.5px solid var(--gold)!important;color:var(--text)!important;font-weight:800!important;text-decoration:none!important}
+html.sg8-order .cart_coupon>p:empty{display:none!important}
