@@ -506,3 +506,7 @@ html body #sg8Box .commit_to_real{max-width:none!important;flex:1 1 auto!importa
 html body #sg8Box #item_link_buy_now{width:100%!important;max-width:none!important}
 .sg8 .acc .in *{white-space:normal!important;max-width:100%!important;width:auto!important;float:none!important;position:static!important}
 .sg8 .dh small{display:block}
+html body #sg8Box .product_quantity{display:none!important}
+html body #sg8Box .buyNow{display:block!important;width:100%!important}
+.sg8-nl .wrap_checkbox input.checkbox{position:static!important;opacity:1!important;visibility:visible!important;flex:none}
+.sg8-nl .wrap_checkbox .newsletter_field{position:static!important;padding:0!important}
