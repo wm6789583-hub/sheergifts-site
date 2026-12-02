@@ -866,3 +866,7 @@ html.sg8-order .cartTable .order_add_reduce{width:auto!important;height:auto!imp
 html.sg8-order .cartTable .order_add_item,html.sg8-order .cartTable .order_reduce_item{flex:none!important}
 html.sg8-order .cartTable .col2 .line_item_quantity{display:inline-block!important;position:static!important}
 html.sg8-order .cartTable .col3{color:var(--mute)!important;font-size:15px!important}
+
+html.sg8-order .cart_coupon .cart_coupon_field{max-width:none!important;width:100%!important}
+html.sg8-order .cart_coupon #couponimbo-coupon-code-indicator:empty{display:none!important}
+html.sg8-order .cart_coupon .cart_coupon_text{padding-top:2px!important}
