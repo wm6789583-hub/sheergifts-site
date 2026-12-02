@@ -295,3 +295,7 @@ html.sg8-item .checkbox-group label{border-radius:12px!important}
 html.sg8-on [class^="floating_whatsapp_"],html.sg8-on [class*=" floating_whatsapp_"]{display:none!important}
 .sg8{direction:rtl;text-align:right}
 html.sg8-on #bg_middle{margin-top:0!important;padding-top:0!important}
+/* keep the new header pinned (Konimbo puts overflow on body, which disables sticky) */
+html.sg8-on,html.sg8-on body{overflow-x:clip!important;overflow-y:visible!important}
+html.sg8-on .layout_list_item .extra_button,html.sg8-on .layout_list_item .extra_button *{white-space:nowrap!important}
+html.sg8-on .layout_list_item .add_item a{white-space:nowrap!important}
