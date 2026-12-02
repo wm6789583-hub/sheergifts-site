@@ -282,7 +282,7 @@ function order(){
   if(box.getAttribute('data-h')!==h){box.innerHTML=h;box.setAttribute('data-h',h)}};
  paint();setInterval(paint,800);
  /* interest table only matters when there is interest */
- var it=$('.interest_table');if(it&&!/[1-9]/.test(($('.interest_by_payment_num .interest')||{}).textContent||'0')&&!$$('.all_interest .interest').some(function(x){return /[1-9]/.test(x.textContent)}))H.classList.add('sg8-noint');
+ var noInt=function(){if(!$('.interest_table'))return;H.classList.toggle('sg8-noint',!$$('.interest_by_payment_num .interest,.all_interest .interest').some(function(x){return /[1-9]/.test(x.textContent)}))};noInt();setInterval(noInt,1000);
  /* terms checkbox: a real label next to the buttons */
  var cd=$('#contract_description'),cb=$('#contract_checkbox');if(cd&&cb){cd.addEventListener('click',function(e){if(e.target===cd)cb.checked=!cb.checked})}
 }
