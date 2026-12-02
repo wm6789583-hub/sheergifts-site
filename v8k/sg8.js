@@ -165,10 +165,20 @@ function item(){
   +'<div class="pd"><div class="gal" id="sg8Gal"><div class="main" id="sg8GMain"></div>'+(imgs.length>1?'<div class="th">'+imgs.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-label="תמונה '+(i+1)+'"><img src="'+esc(s)+'" alt="" loading="lazy"></button>'}).join('')+'</div>':'')+'</div>'
   +'<div class="bx">'+(catC?'<span class="g8sub">'+esc(catC[1])+'</span>':'')+'<h1>'+esc(title)+'</h1>'+(lead?'<p class="lead">'+esc(lead)+'</p>':'')
   +'<div class="g8price"><small>₪</small>'+fmt(price)+(old&&+old>+price?'<s>₪'+fmt(old)+'</s>':'')+'</div>'
-  +'<div class="tags">'+(shipT?'<span>'+ico('truck')+esc(shipT)+'</span>':'')+(delT?'<span>'+ico('store')+esc(delT)+'</span>':'')+'</div>'
+  +'<div class="tags"><span>'+ico('truck')+'שליחויות לכל הארץ · משלוח מיוחד · איסוף עצמי מהחנות</span></div>'
   +'<div class="g8box" id="sg8Box"></div>'
-  +'<div class="acc">'+(lead?'<details open><summary>'+ico('card')+'על המוצר</summary><div class="in"><p>'+esc(lead)+'</p></div></details>':'')
-  +'<details'+(lead?'':' open')+'><summary>'+ico('truck')+'משלוח ואיסוף</summary><div class="in">'+(shipT||delT?'<ul>'+(shipT?'<li>'+esc(shipT)+'</li>':'')+(delT?'<li>'+esc(delT)+'</li>':'')+'</ul>':'')+edH+'</div></details>'
+  +'<div class="acc">'
+  +'<details open><summary>'+ico('truck')+'משלוח ואיסוף</summary><div class="in"><ul class="dl">'
+  +'<li><b>שליחויות לכל הארץ</b><span>3–7 ימי עסקים, לא כולל זמן הכנה. המחיר לפי העיר</span></li>'
+  +'<li><b>משלוח מיוחד</b><span>המחיר לפי גודל העיצוב והכתובת</span></li>'
+  +'<li><b>איסוף עצמי מהחנות</b><span>מרדכי אנילביץ 8, בני ברק</span></li>'
+  +(delT?'<li><b>זמן הכנה</b><span>'+esc(delT.replace(/^זמן אספקה:\s*/,''))+'</span></li>':'')
+  +'</ul>'+(edH?'<div class="more">'+edH+'</div>':'')+'</div></details>'
+  +'<details><summary>'+ico('designed')+'אריזה וברכה</summary><div class="in"><ul class="dl">'
+  +'<li><b>מארז פתוח בצלופן</b><span>המוצרים מסודרים על מגש או בסלסלה, עטופים בצלופן שקוף עם סרט</span></li>'
+  +'<li><b>מארז בקופסת יוקרה</b><span>המוצרים מסודרים בקופסה מעוצבת, עם סרט וגימור יוקרתי</span></li>'
+  +'<li><b>כרטיס ברכה</b><span>כרטיס ברכה בכתב יד מעוצב. את הנוסח כותבים בעגלה</span></li></ul></div></details>'
+  +(lead?'<details><summary>'+ico('card')+'על המוצר</summary><div class="in"><p>'+esc(lead)+'</p></div></details>':'')
   +'<details><summary>'+ico('chat')+'שאלה על המוצר?</summary><div class="in"><p>נשמח לעזור, גם בהתאמה לאירוע ולתקציב. <a href="'+esc(waH)+'">לכתוב לנו בוואטסאפ</a> או להתקשר <a href="tel:035700922">03-5700922</a>.</p></div></details></div>'
   +'<div class="shop"><img src="'+IMG+'10.webp" alt="החנות של שיר מתנות בבני ברק"><div><small>רוצים לראות מקרוב?</small><b>בואו לחנות בבני ברק</b><span>מרדכי אנילביץ 8 · א׳–ה׳ 10:00–19:00</span></div></div>'
   +'</div></div>'
@@ -183,6 +193,7 @@ function item(){
   $$('label.checkbox',up).forEach(function(l){var t=$('.item_upgrades_with_images_title',l);if(t&&GEN.test(t.textContent)){var i=$('input',l);if(i)i.checked=false;l.remove()}});
   $$('.item_upgrades_with_images, [id^=item_upgrades]',up).forEach(function(g){if(!$('input,select',g))g.style.display='none'})}
  if(up&&$('input,select',up))box.appendChild(up);else if(up)up.style.display='none';
+ if(mp){var gl=document.createElement('div');gl.className='giftline';gl.innerHTML='<span class="c">'+ico('designed')+'</span><b>אריזת מתנה וכרטיס ברכה</b><small>את נוסח הברכה כותבים בעגלה</small>';box.appendChild(gl)}
  /* the store's quantity box shows 0 until used; show 1 like the real starting amount */
  setInterval(function(){$$('#sg8Box .amount_feed input').forEach(function(i){if(document.activeElement!==i&&(i.value==='0'||i.value===''))i.value='1'})},400);
  /* full-size photo for the big image (the store's "large" is only 375px wide) */
