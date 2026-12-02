@@ -772,3 +772,4 @@ html body #sg8Box .g8wrap label.checkbox span{display:block;font-size:13.5px;col
 html body #sg8Box .g8wrap label.checkbox:has(input:checked) span{color:var(--wine);font-weight:700}
 html body #sg8Box #item_upgrades>h3,html body #sg8Box #upgrades{display:none!important}
 @media(max-width:980px){html body #sg8Box .g8wrap .upgrade_topic_title small{margin-right:0;flex-basis:100%;padding-right:30px}}
+html body #sg8Box .g8wrap{float:none!important;width:auto!important;max-width:none!important;clear:both}
