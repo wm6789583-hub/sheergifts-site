@@ -96,7 +96,7 @@ function category(){
  var kh=$('#layout_x_category h1'),bc=konCrumbs();
  var title=search?'תוצאות עבור "'+q+'"':(sub||(D&&D.id===id&&D.t)||(kh&&kh.textContent.trim())||(bc.length?bc[bc.length-1][1]:''));
  var list=items(document);
- var m=(document.body.innerText||'').match(/תוצאות:\s*([\d,]+)/),total=m?+m[1].replace(/,/g,''):0;
+ var m=(document.body.textContent||'').match(/תוצאות:\s*([\d,]+)/),total=m?+m[1].replace(/,/g,''):0;
  var last=Math.max.apply(null,[cur].concat($$('.pagination a').map(function(a){var x=(a.getAttribute('href')||'').match(/page=(\d+)/);return x?+x[1]:1})));
  if(!total&&last===1)total=list.length;
  var de=$('.category_desc'),desc=de?de.innerHTML.trim():'';

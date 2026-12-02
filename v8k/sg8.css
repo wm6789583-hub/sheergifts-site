@@ -431,44 +431,44 @@ html.sg8-item #item_main,html.sg8-item #item_info,html.sg8-item #bread_crumbs{di
 .sg8 .acc .in p{margin:0 0 8px}
 .sg8 .acc .in *{font-family:Heebo,sans-serif!important}
 /* the store's own add-ons and buy buttons, inside the v8 box */
-.sg8 .g8box [class*="col-"]{float:none!important;width:auto!important;padding:0!important;min-height:0!important}
-.sg8 .g8box .row{margin:0!important}
-.sg8 .g8box #upgrades{display:none!important}
-.sg8 .g8box .wrap_show_upgrades_top{margin:0 0 16px!important;padding:0 0 16px!important;border-bottom:1px solid var(--line)}
-.sg8 .g8box .upgrade_topic_with_images_title{grid-column:1/-1;font-weight:800!important;font-size:16px!important;margin:0 0 4px!important;color:var(--text)!important;font-family:Heebo,sans-serif!important}
-.sg8 .g8box .checkbox-group{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sg8 .g8box label.checkbox{display:flex!important;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:8px!important;cursor:pointer;margin:0!important;text-align:center;position:relative;background:#fff;transition:border-color .2s}
-.sg8 .g8box label.checkbox:hover{border-color:#d8cfbf}
-.sg8 .g8box label.checkbox:has(input:checked){border-color:var(--gold);background:#fdfaf4}
-.sg8 .g8box .item_upgrades_with_images_table,.sg8 .g8box .item_upgrades_with_images_table tbody,.sg8 .g8box .item_upgrades_with_images_table tr,.sg8 .g8box .item_upgrades_with_images_table td{display:block;width:100%;padding:0;border:0}
-.sg8 .g8box .item_upgrades_with_images_image img{width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;border-radius:8px}
-.sg8 .g8box .item_upgrades_with_images_radio_button{position:absolute;top:12px;right:12px}
-.sg8 .g8box label.checkbox input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid #c9bfae;border-radius:6px;background:#fff;display:grid;place-items:center;margin:0!important;cursor:pointer;position:static!important}
-.sg8 .g8box label.checkbox input:checked{background:var(--navy);border-color:var(--navy)}
-.sg8 .g8box label.checkbox input:checked:after{content:"";width:9px;height:9px;border-radius:2px;background:var(--gold2)}
-.sg8 .g8box .item_upgrades_with_images_title{font-size:13.5px!important;font-weight:700!important;line-height:1.3!important;color:var(--text)!important;font-family:Heebo,sans-serif!important}
-.sg8 .g8box .item_upgrades_with_images_price{font-size:13px!important;color:var(--mute)!important;font-family:Heebo,sans-serif!important}
-.sg8 .g8box select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff;margin:4px 0 10px;height:auto}
-.sg8 .g8box #selectsHook>strong{display:none}
-.sg8 .g8box .wrap_price{display:none!important}
-.sg8 .g8box .main_price_and_btn{display:block!important;margin:0!important}
-.sg8 .g8box .special_cart_wrapper{display:flex!important;flex-wrap:wrap;gap:10px;align-items:stretch;margin:0!important}
-.sg8 .g8box .product_quantity{display:flex!important;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none;height:54px;margin:0!important}
-.sg8 .g8box .product_quantity .quantity{width:44px;height:100%;margin:0!important;padding:0!important;border:0!important;float:none!important}
-.sg8 .g8box .product_quantity .quantity a{display:grid!important;place-items:center;width:100%;height:100%;background:var(--bg)!important;font-size:20px!important;font-weight:700;cursor:pointer;color:var(--text)!important;border:0!important;line-height:1!important;text-decoration:none}
-.sg8 .g8box .amount_feed{height:100%;margin:0!important;float:none!important}
-.sg8 .g8box .amount_feed input{width:46px!important;height:100%!important;border:0!important;text-align:center;font-weight:800;font-size:18px!important;background:#fff!important;-moz-appearance:textfield;padding:0!important;box-shadow:none!important}
-.sg8 .g8box .amount_feed input::-webkit-inner-spin-button,.sg8 .g8box .amount_feed input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.sg8 .g8box .fake_quantity{flex:1 1 180px;display:flex!important;margin:0!important}
-.sg8 .g8box .fake_counter{display:none!important}
-.sg8 .g8box .commit_to_real{flex:1;display:flex!important;align-items:center;justify-content:center;gap:8px;background:var(--navy)!important;color:#fff!important;border-radius:12px!important;font:800 17px Heebo,sans-serif!important;height:54px!important;cursor:pointer;border:0!important;margin:0!important;padding:0 16px!important;transition:background .2s,color .2s;text-decoration:none!important;width:100%}
-.sg8 .g8box .commit_to_real:hover{background:var(--gold)!important;color:var(--navy)!important}
-.sg8 .g8box #item_link_buy_now{flex:1 1 100%;margin:0!important}
-.sg8 .g8box .buyNow{margin:0!important;padding:0!important;background:none!important}
-.sg8 .g8box .buyNow>div:empty{display:none}
-.sg8 .g8box .buyNow a,.sg8 .g8box .buyNow input{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:52px!important;border:1.5px solid var(--gold)!important;background:#fff!important;color:var(--text)!important;border-radius:12px!important;font:800 16px Heebo,sans-serif!important;text-decoration:none!important;margin:0!important;padding:0!important;transition:background .2s}
-.sg8 .g8box .buyNow a:hover{background:var(--gold)!important;color:var(--navy)!important}
-.sg8 .g8box [id^="extra_button_"]{display:none!important}
+html body #sg8Box [class*="col-"]{float:none!important;width:auto!important;padding:0!important;min-height:0!important}
+html body #sg8Box .row{margin:0!important}
+html body #sg8Box #upgrades{display:none!important}
+html body #sg8Box .wrap_show_upgrades_top{margin:0 0 16px!important;padding:0 0 16px!important;border-bottom:1px solid var(--line)}
+html body #sg8Box .upgrade_topic_with_images_title{grid-column:1/-1;font-weight:800!important;font-size:16px!important;margin:0 0 4px!important;color:var(--text)!important;font-family:Heebo,sans-serif!important}
+html body #sg8Box .checkbox-group{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body #sg8Box label.checkbox{display:flex!important;flex-direction:column;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:8px!important;cursor:pointer;margin:0!important;text-align:center;position:relative;background:#fff;transition:border-color .2s}
+html body #sg8Box label.checkbox:hover{border-color:#d8cfbf}
+html body #sg8Box label.checkbox:has(input:checked){border-color:var(--gold);background:#fdfaf4}
+html body #sg8Box .item_upgrades_with_images_table,html body #sg8Box .item_upgrades_with_images_table tbody,html body #sg8Box .item_upgrades_with_images_table tr,html body #sg8Box .item_upgrades_with_images_table td{display:block;width:100%;padding:0;border:0}
+html body #sg8Box .item_upgrades_with_images_image img{width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;border-radius:8px}
+html body #sg8Box .item_upgrades_with_images_radio_button{position:absolute;top:12px;right:12px}
+html body #sg8Box label.checkbox input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid #c9bfae;border-radius:6px;background:#fff;display:grid;place-items:center;margin:0!important;cursor:pointer;position:static!important}
+html body #sg8Box label.checkbox input:checked{background:var(--navy);border-color:var(--navy)}
+html body #sg8Box label.checkbox input:checked:after{content:"";width:9px;height:9px;border-radius:2px;background:var(--gold2)}
+html body #sg8Box .item_upgrades_with_images_title{font-size:13.5px!important;font-weight:700!important;line-height:1.3!important;color:var(--text)!important;font-family:Heebo,sans-serif!important}
+html body #sg8Box .item_upgrades_with_images_price{font-size:13px!important;color:var(--mute)!important;font-family:Heebo,sans-serif!important}
+html body #sg8Box select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff;margin:4px 0 10px;height:auto}
+html body #sg8Box #selectsHook>strong{display:none}
+html body #sg8Box .wrap_price{display:none!important}
+html body #sg8Box .main_price_and_btn{display:block!important;margin:0!important}
+html body #sg8Box .special_cart_wrapper{display:flex!important;flex-wrap:wrap;gap:10px;align-items:stretch;margin:0!important}
+html body #sg8Box .product_quantity{display:flex!important;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none;height:54px;margin:0!important}
+html body #sg8Box .product_quantity .quantity{width:44px;height:100%;margin:0!important;padding:0!important;border:0!important;float:none!important}
+html body #sg8Box .product_quantity .quantity a{display:grid!important;place-items:center;width:100%;height:100%;background:var(--bg)!important;font-size:20px!important;font-weight:700;cursor:pointer;color:var(--text)!important;border:0!important;line-height:1!important;text-decoration:none}
+html body #sg8Box .amount_feed{height:100%;margin:0!important;float:none!important}
+html body #sg8Box .amount_feed input{width:46px!important;height:100%!important;border:0!important;text-align:center;font-weight:800;font-size:18px!important;background:#fff!important;-moz-appearance:textfield;padding:0!important;box-shadow:none!important}
+html body #sg8Box .amount_feed input::-webkit-inner-spin-button,html body #sg8Box .amount_feed input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+html body #sg8Box .fake_quantity{flex:1 1 180px;display:flex!important;margin:0!important}
+html body #sg8Box .fake_counter{display:none!important}
+html body #sg8Box .commit_to_real{flex:1;display:flex!important;align-items:center;justify-content:center;gap:8px;background:var(--navy)!important;color:#fff!important;border-radius:12px!important;font:800 17px Heebo,sans-serif!important;height:54px!important;cursor:pointer;border:0!important;margin:0!important;padding:0 16px!important;transition:background .2s,color .2s;text-decoration:none!important;width:100%}
+html body #sg8Box .commit_to_real:hover{background:var(--gold)!important;color:var(--navy)!important}
+html body #sg8Box #item_link_buy_now{flex:1 1 100%;margin:0!important}
+html body #sg8Box .buyNow{margin:0!important;padding:0!important;background:none!important}
+html body #sg8Box .buyNow>div:empty{display:none}
+html body #sg8Box .buyNow a,html body #sg8Box .buyNow input{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:52px!important;border:1.5px solid var(--gold)!important;background:#fff!important;color:var(--text)!important;border-radius:12px!important;font:800 16px Heebo,sans-serif!important;text-decoration:none!important;margin:0!important;padding:0!important;transition:background .2s}
+html body #sg8Box .buyNow a:hover{background:var(--gold)!important;color:var(--navy)!important}
+html body #sg8Box [id^="extra_button_"]{display:none!important}
 
 /* ===== customer club (the store's own form, v8 look) ===== */
 html.sg8-on #footer_group1.sg8-nl{background:var(--bg)!important;padding:clamp(36px,5vw,64px) 16px!important;border-top:1px solid var(--line);float:none!important;width:auto!important}
@@ -497,5 +497,12 @@ html.sg8-on #footer_group1.sg8-nl{background:var(--bg)!important;padding:clamp(3
  .sg8-nl .wrap_contact_btn{flex:1 1 100%}
 }
 @media(max-width:520px){
- .sg8 .g8box .checkbox-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body #sg8Box .checkbox-group{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+html body #sg8Box .product_quantity{width:auto!important;max-width:none!important}
+html body #sg8Box .product_quantity>*{position:static!important;float:none!important;transform:none!important;inset:auto!important}
+html body #sg8Box .fake_quantity{width:auto!important;max-width:none!important;flex:1 1 0!important;min-width:150px}
+html body #sg8Box .commit_to_real{max-width:none!important;flex:1 1 auto!important}
+html body #sg8Box #item_link_buy_now{width:100%!important;max-width:none!important}
+.sg8 .acc .in *{white-space:normal!important;max-width:100%!important;width:auto!important;float:none!important;position:static!important}
+.sg8 .dh small{display:block}
