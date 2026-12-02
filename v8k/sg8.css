@@ -860,3 +860,9 @@ html.sg8-order #selectsHook>label:before,html.sg8-order #selectsHook>label:after
 html.sg8-order #selectsHook #city-picker{order:3!important}
 html.sg8-order.sg8-pickup #selectsHook #city-picker{display:none!important}
 html.sg8-order .sg8-pick{grid-column:1/-1;width:100%;box-sizing:border-box}
+
+html.sg8-order .cartTable tbody td.col2{min-width:136px;white-space:nowrap!important;text-align:center!important}
+html.sg8-order .cartTable .order_add_reduce{width:auto!important;height:auto!important;display:inline-flex!important;gap:4px!important}
+html.sg8-order .cartTable .order_add_item,html.sg8-order .cartTable .order_reduce_item{flex:none!important}
+html.sg8-order .cartTable .col2 .line_item_quantity{display:inline-block!important;position:static!important}
+html.sg8-order .cartTable .col3{color:var(--mute)!important;font-size:15px!important}
