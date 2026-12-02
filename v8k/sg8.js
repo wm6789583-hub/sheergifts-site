@@ -130,6 +130,8 @@ function category(){
   more.innerHTML=next<=last?'<span>מוצגים '+list.length+(total?' מתוך '+fmt(total):'')+'</span><button id="sg8MoreB">להציג עוד</button>':'';
  }
  draw();
+ /* big departments show no total: count it from the last page */
+ if(!total&&last>1&&cur===1){var per=list.length;fetchDoc(pageUrl(last)).then(function(d){total=(last-1)*per+items(d).length;draw()}).catch(function(){})}
  more.addEventListener('click',function(e){if(e.target.id!=='sg8MoreB'||busy)return;busy=true;e.target.textContent='טוען…';
   fetchDoc(pageUrl(next)).then(function(d){list=list.concat(items(d));next++;busy=false;draw()}).catch(function(){busy=false;e.target.textContent='להציג עוד'})});
  var go2=function(v){location.href=sortUrl(v)};
@@ -174,11 +176,16 @@ function item(){
   +'<section class="sec">'+svcBlock()+'</section></div>';
  im.parentNode.insertBefore(x,im);
  var box=$('#sg8Box'),up=$('.wrap_show_upgrades_top',im),mp=$('.main_price_and_btn',im);
- if(up&&$('input,select',up))box.appendChild(up);
  if(mp)box.appendChild(mp);else box.hidden=true;
- function show(i){$('#sg8GMain').innerHTML=imgs[i]?'<img src="'+esc(imgs[i])+'" alt="'+esc(title)+'">':'';$$('#sg8Gal .th button').forEach(function(b,j){b.classList.toggle('on',j===i)})}
+ if(up&&$('input,select',up))box.appendChild(up);
+ /* the store's quantity box shows 0 until used; show 1 like the real starting amount */
+ setInterval(function(){$$('#sg8Box .amount_feed input').forEach(function(i){if(document.activeElement!==i&&(i.value==='0'||i.value===''))i.value='1'})},400);
+ /* full-size photo for the big image (the store's "large" is only 375px wide) */
+ var big=function(s){return String(s).replace('/large/','/original/')};
+ function show(i){$('#sg8GMain').innerHTML=imgs[i]?'<img src="'+esc(big(imgs[i]))+'" alt="'+esc(title)+'">':'';$$('#sg8Gal .th button').forEach(function(b,j){b.classList.toggle('on',j===i)})}
  $('#sg8Gal').onclick=function(e){var b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)};show(0);
- if(catC)rail('sg8Same',idOf(catC[0]),null,catC[1]);
+ if(catC){var me=(location.pathname.match(/\/items\/(\d+)/)||[])[1],r=$('#sg8Same');r.innerHTML='<p style="padding:20px;color:#6C6A66">טוען מוצרים מהחנות…</p>';
+  load(idOf(catC[0])).then(function(list){list=list.filter(function(p){return !me||p.href.indexOf('/items/'+me)<0}).slice(0,12);r.innerHTML=list.map(function(p){return card(p,null,catC[1])}).join('');if(!list.length)$('#sg8SameS').hidden=true}).catch(function(){$('#sg8SameS').hidden=true})}
  arrows();
  var bar=document.createElement('div');bar.className='sg8';bar.innerHTML='<div class="mbar" id="sg8Bar"><span class="p"><small>₪</small>'+fmt(price)+'</span><button type="button" class="g8btn ink" id="sg8BarB">'+ico('cart')+'הוספה לעגלה</button></div>';document.body.appendChild(bar);
  $('#sg8BarB').onclick=function(){var b=$('#sg8Box .commit_to_real')||$('#sg8Box #big_buy_now_link');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.click()}};
@@ -194,13 +201,37 @@ function newsletter(){
  var t=$('.contact_title2',f);if(t)t.textContent='הטבות ומבצעים מיוחדים לחברי המועדון.';
 }
 
+/* ---------- simple pages (policies, about), contact and the cart/checkout: a v8 title band, the store's content restyled ---------- */
+function head(kicker,title,line,list){
+ var x=document.createElement('div');x.className='sg8 sg8-ph';
+ x.innerHTML='<div class="w">'+(list?crumbs(list):'')+'<section class="ph"><div class="t"><small>'+esc(kicker)+'</small><h1>'+esc(title)+'</h1>'+(line?'<p>'+esc(line)+'</p>':'')+'</div><span class="c">'+ico('designed')+'</span></section></div>';
+ var main=$('#main')||$('#bg_middle');main.insertBefore(x,main.firstChild);
+}
+function page(){
+ H.classList.add('sg8-page');
+ var bc=konCrumbs(),t=bc.length?bc[bc.length-1][1]:document.title.split(' - ')[0];
+ head('שיר מתנות',t,'',bc);
+}
+function contact(){
+ H.classList.add('sg8-contact');
+ head('צור קשר','נשמח לעזור','אפשר לכתוב כאן, להתקשר, לשלוח וואטסאפ או לבוא לחנות בבני ברק.',[['/','דף הבית'],['','צור קשר']]);
+ var d=$('#show_contact');if(d){var wa=document.createElement('div');wa.className='sg8 sg8-cwa';wa.innerHTML='<a class="cwa" href="https://wa.me/97235700922">'+WA+'לכתוב לנו בוואטסאפ</a>';d.appendChild(wa)}
+}
+function order(){
+ H.classList.add('sg8-order');
+ head('העגלה שלי','סיום ההזמנה','בודקים את המוצרים, ממלאים פרטים למשלוח, ומשלמים בצורה מאובטחת.',null);
+}
+
 function go(){
- var b=document.body.className,active=null,isCat=/layout_category|search_results/.test(b);
+ var b=document.body.className,active=null,isCat=/layout_category|search_results/.test(b),isItem=/layout_item\b/.test(b),isOrder=/layout_order/.test(b);
  if(isCat)active=category();
- else if(/layout_item\b/.test(b))active=item();
+ else if(isItem)active=item();
  header(active);footer();newsletter();
  if(/layout_homepage/.test(b))home();
- else if(!isCat&&!/layout_item\b/.test(b)){var m=$('#main');if(m){var s=document.createElement('div');s.className='sg8 sg8-after';s.innerHTML='<div class="w">'+svcBlock()+'</div>';m.appendChild(s)}}
+ else if(isOrder)order();
+ else if(!isCat&&!isItem){
+  if(/layout_contact/.test(b))contact();else if(/layout_page/.test(b))page();
+  var m=$('#main');if(m){var s=document.createElement('div');s.className='sg8 sg8-after';s.innerHTML='<div class="w">'+svcBlock()+'</div>';m.appendChild(s)}}
  var wa=document.createElement('div');wa.className='sg8';wa.innerHTML='<a class="wa" href="https://wa.me/97235700922" aria-label="וואטסאפ">'+WA+'</a>';document.body.appendChild(wa);
  cartCount();setInterval(cartCount,1500);
  H.classList.remove('sg8-wait');

@@ -506,7 +506,148 @@ html body #sg8Box .commit_to_real{max-width:none!important;flex:1 1 auto!importa
 html body #sg8Box #item_link_buy_now{width:100%!important;max-width:none!important}
 .sg8 .acc .in *{white-space:normal!important;max-width:100%!important;width:auto!important;float:none!important;position:static!important}
 .sg8 .dh small{display:block}
-html body #sg8Box .product_quantity{display:none!important}
 html body #sg8Box .buyNow{display:block!important;width:100%!important}
 .sg8-nl .wrap_checkbox input.checkbox{position:static!important;opacity:1!important;visibility:visible!important;flex:none}
 .sg8-nl .wrap_checkbox .newsletter_field{position:static!important;padding:0!important}
+
+/* ===== product page, round 2: quantity + add in one row, add-ons as a neat list ===== */
+html body #sg8Box .product_quantity{display:flex!important;position:static!important;order:1;height:54px!important;width:auto!important;border:1px solid var(--line)!important;border-radius:12px!important;overflow:hidden;background:#fff}
+html body #sg8Box .fake_quantity{order:2}
+html body #sg8Box #item_link_buy_now{order:3}
+html body #sg8Box .product_quantity .amount_feed input{color:var(--text)!important}
+html body #sg8Box .wrap_show_upgrades_top{margin:18px 0 0!important;padding:16px 0 0!important;border-top:1px solid var(--line);border-bottom:0!important}
+html body #sg8Box .checkbox-group{display:flex!important;flex-direction:column;gap:8px}
+html body #sg8Box label.checkbox{display:grid!important;grid-template-columns:24px 56px minmax(0,1fr) auto;grid-template-areas:"chk img ttl prc";align-items:center;gap:12px;text-align:right;padding:8px 12px!important}
+html body #sg8Box .item_upgrades_with_images_radio_button{grid-area:chk;position:static!important}
+html body #sg8Box .item_upgrades_with_images_image{grid-area:img}
+html body #sg8Box .item_upgrades_with_images_image img{width:56px!important;height:56px!important;border-radius:8px}
+html body #sg8Box .item_upgrades_with_images_title{grid-area:ttl;font-size:15px!important}
+html body #sg8Box .item_upgrades_with_images_price{grid-area:prc;font-weight:800!important;color:var(--text)!important;font-size:15px!important;white-space:nowrap}
+html body #sg8Box .item_upgrades_with_images_price:before{content:"+ "}
+
+/* ===== title band for simple pages, contact and checkout ===== */
+.sg8 .ph{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--navy);color:#fff;border-radius:var(--r);padding:clamp(22px,3vw,38px) clamp(22px,3.4vw,46px);margin:0 0 26px;position:relative;overflow:hidden}
+.sg8 .ph:after{content:"";position:absolute;inset:auto -60px -80px auto;width:260px;height:260px;border-radius:50%;border:1px solid rgb(181 146 78 / .35)}
+.sg8 .ph small{display:block;color:var(--gold2);font-weight:700;font-size:14px}
+.sg8 .ph h1{font-weight:900;font-size:clamp(28px,3.2vw,42px);line-height:1.1;margin:4px 0 6px;color:#fff}
+.sg8 .ph p{color:rgb(255 255 255 / .75);font-size:16.5px}
+.sg8 .ph .c{width:64px;height:64px;border-radius:18px;background:rgb(255 255 255 / .07);border:1px solid rgb(181 146 78 / .45);color:var(--gold2);display:grid;place-items:center;flex:none;position:relative;z-index:1}
+.sg8 .ph .c .i{width:30px;height:30px}
+.sg8-ph .crumbs{margin:18px 0 14px}
+html.sg8-page #bread_crumbs,html.sg8-contact #bread_crumbs,html.sg8-order #bread_crumbs{display:none!important}
+html.sg8-page #main,html.sg8-contact #main,html.sg8-order #main{max-width:none!important;width:auto!important;padding:0!important;float:none!important}
+
+/* simple pages: the text in a readable card */
+html.sg8-page #layout_page{max-width:900px;margin:0 auto 10px!important;padding:clamp(22px,3.4vw,44px)!important;background:#fff;border:1px solid var(--line);border-radius:var(--r);float:none!important;width:auto!important}
+html.sg8-page #layout_page *{font-family:Heebo,sans-serif!important;max-width:100%;position:static!important;width:auto!important;height:auto!important;min-height:0!important}
+html.sg8-page #layout_page p,html.sg8-page #layout_page li,html.sg8-page #layout_page span{font-size:17px!important;line-height:1.8!important;color:#3c3a37!important}
+html.sg8-page #layout_page h1,html.sg8-page #layout_page h1 *{font-size:26px!important;font-weight:900!important;color:var(--text)!important;line-height:1.25!important;margin:0 0 14px!important}
+html.sg8-page #layout_page h2,html.sg8-page #layout_page h3,html.sg8-page #layout_page h2 *,html.sg8-page #layout_page h3 *{font-size:20px!important;font-weight:800!important;color:var(--text)!important;margin:18px 0 8px!important}
+html.sg8-page #layout_page a{color:var(--wine)!important;text-decoration:underline}
+html.sg8-page #layout_page [class*="wixui-horizontal"]{border-top:1px solid var(--line);margin:14px 0}
+
+/* contact: form card + details card */
+html.sg8-contact #layout_contact .bg_layout_middle{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;max-width:1360px;margin:0 auto!important;padding:0 clamp(14px,2.4vw,28px)!important;align-items:start}
+html.sg8-contact #layout_contact .bg_layout_middle:before,html.sg8-contact #layout_contact .bg_layout_middle:after{display:none!important}
+html.sg8-contact #show_contact_form,html.sg8-contact #show_contact{float:none!important;width:auto!important;left:auto!important;right:auto!important;margin:0!important;padding:clamp(22px,3vw,36px)!important;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+html.sg8-contact #show_contact{background:var(--bg)!important;order:2}
+html.sg8-contact #show_contact_form *,html.sg8-contact #show_contact *{font-family:Heebo,sans-serif!important}
+html.sg8-contact #show_contact h3{font-size:22px!important;font-weight:900!important;color:var(--text)!important;margin:0 0 12px!important}
+html.sg8-contact #show_contact p{font-size:16.5px!important;line-height:1.7!important;color:#3c3a37!important;margin:0 0 6px!important}
+html.sg8-contact #show_contact a{color:var(--wine)!important;font-weight:700}
+html.sg8-contact #new_ticket,html.sg8-contact #new_ticket .contact{background:none!important;border:0!important;padding:0!important;margin:0!important;width:auto!important;float:none!important}
+html.sg8-contact #new_ticket label,html.sg8-contact #new_ticket .contact>span,html.sg8-contact #new_ticket .contact>p{display:block;font-size:15px!important;font-weight:700!important;color:var(--text)!important;margin:0 0 6px!important;width:auto!important;float:none!important}
+html.sg8-contact #new_ticket input[type=text],html.sg8-contact #new_ticket input[type=email],html.sg8-contact #new_ticket input[type=tel],html.sg8-contact #new_ticket input[type=number],html.sg8-contact #new_ticket input.text,html.sg8-contact #new_ticket textarea{width:100%!important;height:52px!important;border:1.5px solid var(--line)!important;border-radius:12px!important;padding:0 14px!important;font:500 16px Heebo,sans-serif!important;background:#fff!important;color:var(--text)!important;box-shadow:none!important;margin:0 0 14px!important;float:none!important}
+html.sg8-contact #new_ticket textarea{height:120px!important;padding:12px 14px!important;resize:vertical}
+html.sg8-contact #new_ticket input:focus,html.sg8-contact #new_ticket textarea:focus{outline:0;border-color:var(--gold)!important}
+html.sg8-contact #new_ticket button,html.sg8-contact #new_ticket input[type=submit]{width:100%!important;height:54px!important;border:0!important;border-radius:12px!important;background:var(--navy)!important;color:#fff!important;font:800 17px Heebo,sans-serif!important;cursor:pointer;margin:6px 0 0!important;box-shadow:none!important;float:none!important}
+html.sg8-contact #new_ticket button:hover,html.sg8-contact #new_ticket input[type=submit]:hover{background:var(--gold)!important;color:var(--navy)!important}
+.sg8 .cwa{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:#25D366;color:#fff!important;font-weight:800;padding:12px 20px;border-radius:999px;text-decoration:none!important}
+.sg8 .cwa svg{width:22px;height:22px}
+
+/* ===== cart + checkout (Konimbo's own order form, v8 look) ===== */
+html.sg8-order #layout_order{max-width:1360px;margin:0 auto!important;padding:0 clamp(14px,2.4vw,28px)!important;float:none!important;width:auto!important}
+html.sg8-order #layout_order *{font-family:Heebo,sans-serif!important}
+html.sg8-order #layout_order .bg_layout_middle{display:grid!important;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"cart sum" "form sum" "more sum" "pay sum" "up up";gap:18px;align-items:start;background:none!important;padding:0!important}
+html.sg8-order #layout_order .bg_layout_middle:before,html.sg8-order #layout_order .bg_layout_middle:after{display:none!important}
+html.sg8-order #order_show_cart{grid-area:cart}
+html.sg8-order #order_show_order_form{grid-area:form}
+html.sg8-order #order_elements_group1{grid-area:more}
+html.sg8-order #order_show_payment{grid-area:pay}
+html.sg8-order #order_show_order_summery{grid-area:sum;position:sticky;top:170px}
+html.sg8-order #dynamic-carousel-client{grid-area:up}
+html.sg8-order #order_show_cart,html.sg8-order #order_show_order_form,html.sg8-order #order_elements_group1,html.sg8-order #order_show_payment,html.sg8-order #order_show_order_summery{background:#fff!important;border:1px solid var(--line)!important;border-radius:var(--r)!important;padding:clamp(18px,2.4vw,26px)!important;margin:0!important;width:auto!important;float:none!important;height:auto!important;min-height:0!important;box-shadow:none!important}
+html.sg8-order #order_show_cart:before,html.sg8-order #order_show_payment:before,html.sg8-order #order_elements_group1:before{display:block;font-weight:900;font-size:20px;color:var(--text);margin:0 0 14px}
+html.sg8-order #order_show_cart:before{content:"המוצרים שבחרתם"}
+html.sg8-order #order_show_payment:before{content:"משלוח וקופון"}
+html.sg8-order #order_elements_group1:before{content:"ברכה למתנה"}
+/* cart table */
+html.sg8-order .cartTable{width:100%!important;border-collapse:collapse!important;border:0!important;background:none!important}
+html.sg8-order .cartTable thead th,html.sg8-order .cartTable thead td{font-size:13px!important;font-weight:700!important;color:var(--mute)!important;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:0 6px 10px!important;text-align:right!important}
+html.sg8-order .cartTable tbody td{border:0!important;border-bottom:1px solid var(--line)!important;padding:14px 6px!important;vertical-align:middle!important;background:none!important;font-size:16px!important;color:var(--text)!important;text-align:right!important}
+html.sg8-order .cartTable tbody tr:last-child td{border-bottom:0!important}
+html.sg8-order .cartTable .col1 a{display:flex!important;align-items:center;gap:14px;color:var(--text)!important;text-decoration:none!important}
+html.sg8-order .cartTable_wrap_img{width:72px!important;height:72px!important;border-radius:12px;overflow:hidden;background:var(--bg);flex:none;float:none!important;margin:0!important}
+html.sg8-order .cartTable_wrap_img img{width:100%!important;height:100%!important;object-fit:cover;max-width:none!important}
+html.sg8-order .cartTable .col1 i{font-style:normal!important;font-weight:700!important;font-size:15.5px!important;line-height:1.35}
+html.sg8-order .cartTable .col4{font-weight:900!important}
+html.sg8-order .cartTable .col2{white-space:nowrap}
+html.sg8-order .order_add_reduce{display:inline-flex!important;flex-direction:row-reverse;gap:4px;vertical-align:middle;float:none!important;position:static!important}
+html.sg8-order .order_add_item,html.sg8-order .order_reduce_item{width:30px!important;height:30px!important;border-radius:8px!important;background:var(--bg)!important;border:1px solid var(--line)!important;display:grid!important;place-items:center;cursor:pointer;font-weight:800!important;font-size:16px!important;color:var(--text)!important;line-height:1!important;float:none!important;position:static!important;margin:0!important}
+html.sg8-order .line_item_quantity{width:40px!important;height:30px!important;border:1px solid var(--line)!important;border-radius:8px!important;text-align:center;font-weight:800!important;margin:0 4px!important;vertical-align:middle;float:none!important}
+html.sg8-order .cartTable .remove{color:var(--mute)!important}
+/* form fields */
+html.sg8-order .personal_details,html.sg8-order .shipping_details{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin:0 0 18px!important;width:auto!important;float:none!important;padding:0!important;border:0!important;background:none!important}
+html.sg8-order .personal_details>i,html.sg8-order .shipping_details>i{grid-column:1/-1;font-style:normal!important;display:flex!important;align-items:baseline;gap:10px;margin:0!important}
+html.sg8-order .personal_details>i b,html.sg8-order .shipping_details>i b{font-size:20px!important;font-weight:900!important;color:var(--text)!important}
+html.sg8-order .personal_details>i .small{font-size:13px!important;color:var(--mute)!important}
+html.sg8-order .personal_details label,html.sg8-order .shipping_details label,html.sg8-order .more_fields label{display:flex!important;flex-direction:column;gap:6px;font-size:14.5px!important;font-weight:700!important;color:var(--text)!important;margin:0!important;width:auto!important;float:none!important;height:auto!important;padding:0!important;text-align:right}
+html.sg8-order .shipping_details label:has(textarea),html.sg8-order .shipping_details label.checkbox{grid-column:1/-1}
+html.sg8-order #layout_order input.text,html.sg8-order #layout_order textarea,html.sg8-order .more_fields input,html.sg8-order #coupon_code{width:100%!important;height:50px!important;border:1.5px solid var(--line)!important;border-radius:12px!important;padding:0 14px!important;font:500 16px Heebo,sans-serif!important;background:#fff!important;color:var(--text)!important;box-shadow:none!important;margin:0!important;float:none!important}
+html.sg8-order #layout_order textarea{height:90px!important;padding:12px 14px!important}
+html.sg8-order #layout_order input.text:focus,html.sg8-order #layout_order textarea:focus,html.sg8-order .more_fields input:focus{outline:0;border-color:var(--gold)!important}
+html.sg8-order .shipping_details label.checkbox{flex-direction:row!important;align-items:center;font-weight:500!important;color:var(--mute)!important;font-size:14px!important}
+html.sg8-order .more_fields .input_title{font-weight:500!important;color:var(--mute)!important;font-size:14.5px!important}
+/* shipping + coupon */
+html.sg8-order #selectsHook{display:flex!important;flex-direction:column;gap:12px;width:auto!important;float:none!important;padding:0!important;margin:0!important;background:none!important;border:0!important;height:auto!important}
+html.sg8-order #selectsHook>label,html.sg8-order #selectsHook .cart_coupon{display:flex!important;flex-direction:column;gap:6px;width:auto!important;max-width:none!important;float:none!important;margin:0!important;padding:0!important;height:auto!important;position:relative}
+html.sg8-order #selectsHook .title,html.sg8-order .cart_coupon_text{font-size:14.5px!important;font-weight:700!important;color:var(--text)!important;float:none!important;width:auto!important;height:auto!important;line-height:1.4!important;margin:0!important;display:block!important}
+html.sg8-order .cart_coupon>p{display:flex;flex-direction:column;gap:6px;margin:0!important;padding:0!important}
+html.sg8-order .cart_coupon_field{width:100%!important;max-width:360px;height:auto!important;border:0!important;float:none!important;margin:0!important}
+html.sg8-order #selectsHook a.select,html.sg8-order .konimbo-ui__search-select__value-container{display:flex!important;align-items:center;justify-content:space-between;height:50px!important;border:1.5px solid var(--line)!important;border-radius:12px!important;padding:0 14px!important;background:#fff!important;color:var(--text)!important;font-size:16px!important;width:100%!important;max-width:none!important;box-sizing:border-box;text-decoration:none!important;float:none!important;margin:0!important}
+html.sg8-order #selectsHook a.select em{font-style:normal!important;font-size:16px!important;color:var(--text)!important;float:none!important;width:auto!important;line-height:1.3!important}
+html.sg8-order #selectsHook .borderLeft,html.sg8-order #selectsHook .borderRight{display:none!important}
+html.sg8-order .konimbo-ui__shipping-with-cities__notice-text{color:var(--wine)!important;font-weight:700!important;font-size:14.5px!important;background:#fdfaf4;border:1px solid #ead9b6;border-radius:12px;padding:10px 14px;display:block}
+/* summary */
+html.sg8-order .summery{display:flex!important;flex-direction:column;gap:8px;width:auto!important;float:none!important;padding:0!important;margin:0!important;background:none!important;border:0!important;height:auto!important}
+html.sg8-order .summery>b:first-child{font-size:20px!important;font-weight:900!important;color:var(--text)!important}
+html.sg8-order .summery>b{font-weight:600!important;font-size:15.5px!important;color:var(--text)!important;line-height:1.5}
+html.sg8-order .summery b.include_shipping{font-size:20px!important;font-weight:900!important;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:4px 0}
+html.sg8-order .interest_table,html.sg8-order .interest_table *,html.sg8-order .interest_table_read_more{font-size:12.5px!important;color:var(--mute)!important}
+html.sg8-order #summery-buttons{display:flex!important;flex-direction:column;gap:10px;margin:8px 0 4px!important;float:none!important;width:auto!important;height:auto!important}
+html.sg8-order #summery-buttons .smallButton{width:100%!important;float:none!important;margin:0!important;padding:0!important;background:none!important;height:auto!important}
+html.sg8-order #summery-buttons .smallButton>div:empty{display:none}
+html.sg8-order #summery-buttons a{display:flex!important;align-items:center;justify-content:center;width:100%!important;height:56px!important;border-radius:12px!important;font:800 17px Heebo,sans-serif!important;text-decoration:none!important;margin:0!important;padding:0!important;box-shadow:none!important;transition:background .2s,color .2s}
+html.sg8-order #summery-buttons .card_button a{background:var(--navy)!important;color:#fff!important;border:0!important}
+html.sg8-order #summery-buttons .card_button a:hover{background:var(--gold)!important;color:var(--navy)!important}
+html.sg8-order #summery-buttons .phone_button a{background:#fff!important;color:var(--text)!important;border:1.5px solid var(--gold)!important}
+html.sg8-order #contract_description,html.sg8-order #contract_description *{font-size:13px!important;color:var(--mute)!important}
+html.sg8-order #contract_description a{text-decoration:underline!important}
+html.sg8-order .cart_payment_icons_cards,html.sg8-order .cart_payment_icons_pci{width:auto!important;float:none!important;padding:0!important;margin:4px 0 0!important}
+/* "maybe add" carousel */
+html.sg8-order #dynamic-carousel-client{margin:10px 0 0!important}
+html.sg8-order #dynamic-carousel-client h2,html.sg8-order #dynamic-carousel-client h3{font-weight:900!important;font-size:24px!important;color:var(--text)!important}
+html.sg8-order #dynamic-carousel-client button,html.sg8-order #dynamic-carousel-client .add_to_cart,html.sg8-order #dynamic-carousel-client a[class*="button"]{background:var(--navy)!important;color:#fff!important;border-radius:9px!important;border:0!important;font-weight:800!important}
+
+@media(max-width:980px){
+ html.sg8-contact #layout_contact .bg_layout_middle{grid-template-columns:1fr}
+ html.sg8-order #layout_order .bg_layout_middle{grid-template-columns:1fr;grid-template-areas:"cart" "form" "more" "pay" "sum" "up"}
+ html.sg8-order #order_show_order_summery{position:static}
+ html.sg8-order .personal_details,html.sg8-order .shipping_details{grid-template-columns:1fr}
+ html.sg8-order .cartTable thead{display:none!important}
+ html.sg8-order .cartTable tbody tr{display:grid!important;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+ html.sg8-order .cartTable tbody td{display:block!important;border:0!important;padding:0!important}
+ html.sg8-order .cartTable .col1{grid-column:1/-1}
+ html.sg8-order .cartTable .col3{display:none!important}
+ .sg8 .ph .c{display:none}
+}
