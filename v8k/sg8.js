@@ -71,7 +71,7 @@ function home(){
  $('#tiles').innerHTML=ORDER.map(function(k){var d=dept(k);return '<a class="tile" href="'+cat(d.id)+'"><span class="c">'+ico(k)+'</span><b>'+d.t+'</b><span>'+SUBT[k]+'</span></a>'}).join('')
   +'<a class="tile" href="https://wa.me/97235700922"><span class="c">'+ico('designed')+'</span><b>להרכיב מתנה</b><span>נרכיב איתכם בוואטסאפ</span></a><a class="tile dark" href="/search/?q="><span class="c">'+ico('all')+'</span><b>כל המוצרים</b><span>חיפוש בכל החנות</span></a>';
  var BUD=[['0-100','עד','100','מתנה קטנה ומפנקת'],['100-200','100 עד','200','מתנה שמרשימה'],['200-300','200 עד','300','מתנה מושקעת'],['300-','מעל','300','מתנה יוקרתית']];
- var tl=$('#tiles');if(tl){var bs=document.createElement('section');bs.className='sec';bs.innerHTML='<div class="sh"><div><span class="k">קנייה לפי תקציב</span><h2>כמה תרצו להשקיע?</h2></div></div><div class="bud">'+BUD.map(function(x){return '<a href="/search/?q=_&order=up_price&budget='+x[0]+'"><small>'+x[1]+'</small><b>'+x[2]+'<i>₪</i></b><span>'+x[3]+'</span></a>'}).join('')+'</div>';var ts=tl.closest('section');ts.parentNode.insertBefore(bs,ts.nextSibling)}
+ var tl=$('#tiles');if(tl){var bs=document.createElement('section');bs.className='sec';bs.innerHTML='<div class="sh"><div><span class="k">קנייה לפי תקציב</span><h2>כמה תרצו להשקיע?</h2></div></div><div class="bud">'+BUD.map(function(x){return '<a href="/search/?q=_&order=down_price&budget='+x[0]+'"><small>'+x[1]+'</small><b>'+x[2]+'<i>₪</i></b><span>'+x[3]+'</span></a>'}).join('')+'</div>';var ts=tl.closest('section');ts.parentNode.insertBefore(bs,ts.nextSibling)}
  rail('rH',422528,['חנוכה'],'חנוכה');rail('rD',422536,['מעוצב בחנות','g'],'מארז מעוצב');rail('rK',422574,null,'כלי בית');rail('rB',423383,null,'תינוקות');rail('rJ',422573,null,'יודאיקה');
  var T=new Date('2026-12-04T16:15:00+02:00'),d=Math.floor((T-Date.now())/864e5),el=$('#days');
  if(el){if(d===0)el.innerHTML='היום<small>נר ראשון הערב</small>';else if(d>0)el.innerHTML=d+'<small>'+(d===1?'יום לחנוכה':'ימים לחנוכה')+'</small>';else el.innerHTML='חג<small>חנוכה שמח</small>'}
@@ -112,7 +112,7 @@ function category(){
  var sortUrl=function(v){var u=new URL(location.href);u.searchParams.delete('page');if(v)u.searchParams.set('order',v);else u.searchParams.delete('order');return u.pathname+u.search};
  var img=BG?IMG+'dh-designed.webp':search?IMG+'10.webp':(D?IMG+'dh-'+D.k+'.webp':IMG+'10.webp');
  var crumbList=BG?[['/','דף הבית'],['','קנייה לפי תקציב']]:search?[['/','דף הבית'],['','חיפוש']]:bc;
- var lead=BG?'מכל החנות, מהזול ליקר':search?'מוצרים שמתאימים לחיפוש':(D&&!sub&&D.id===id?D.line:'');
+ var lead=BG?'מבחר מכל החנות בטווח המחיר':search?'מוצרים שמתאימים לחיפוש':(D&&!sub&&D.id===id?D.line:'');
  var box=document.createElement('div');box.className='sg8 sg8-cat';
  box.innerHTML='<div class="w">'+crumbs(crumbList)
   +'<section class="dh"><img src="'+img+'" alt=""><div class="t">'+(D&&!search?'<span class="ic">'+ico(D.k)+'</span>':'')+'<small>'+esc(BG?'קנייה לפי תקציב':search?'חיפוש באתר':(D?D.t:'שיר מתנות'))+'</small><h1>'+esc(title)+'</h1>'+(lead?'<p>'+esc(lead)+'</p>':'')+'</div></section>'
@@ -133,15 +133,15 @@ function category(){
   grid.innerHTML=list.map(function(p){return card(p,null,p.c)}).join('');
   more.innerHTML=next<=last&&!done?'<button id="sg8MoreB">להציג עוד</button>':'';
  }
- /* budget: the store is sorted by price, so jump to the first page in range and stop past the top */
+ /* budget: the store is sorted by price, high to low, so jump to the first page in range and stop below the bottom */
  var inR=function(x){var v=+x.p;return v>0&&v>=bmin&&v<=bmax};
- var take=function(arr){if(arr.some(function(x){return +x.p>bmax}))done=true;return arr.filter(inR)};
+ var take=function(arr){if(arr.some(function(x){var v=+x.p;return v>0&&v<bmin}))done=true;return arr.filter(inR)};
  var pg=function(n){return n===1?Promise.resolve(items(document)):fetchDoc(pageUrl(n)).then(items)};
  if(BG){list=[];grid.innerHTML='<p style="padding:20px;color:#6C6A66">טוען מתנות בתקציב…</p>';
   var lo=1,hi=last,start=1;
-  var find=function(){if(lo>hi)return Promise.resolve(start);var mid=(lo+hi)>>1;return pg(mid).then(function(a){var top=a.length?+a[a.length-1].p:0;if(top>=bmin){start=mid;hi=mid-1}else lo=mid+1;return find()})};
+  var find=function(){if(lo>hi)return Promise.resolve(start);var mid=(lo+hi)>>1;return pg(mid).then(function(a){var low=a.length?+a[a.length-1].p:0;if(low<=bmax){start=mid;hi=mid-1}else lo=mid+1;return find()})};
   var fill=function(n){return pg(n).then(function(a){list=list.concat(take(a));next=n+1;if(!a.length)done=true;if(!done&&list.length<12&&next<=last)return fill(next)})};
-  (bmin?find():Promise.resolve(1)).then(function(st){return fill(st)}).then(draw).catch(draw);
+  (bmax<Infinity?find():Promise.resolve(1)).then(function(st){return fill(st)}).then(draw).catch(draw);
  } else draw();
  /* big departments show no total: count it from the last page */
  if(!total&&last>1&&cur===1){var per=list.length;fetchDoc(pageUrl(last)).then(function(d){total=(last-1)*per+items(d).length;draw()}).catch(function(){})}
