@@ -509,6 +509,7 @@ html body #sg8Box #item_link_buy_now{width:100%!important;max-width:none!importa
 html body #sg8Box .buyNow{display:block!important;width:100%!important}
 .sg8-nl .wrap_checkbox input.checkbox{position:static!important;opacity:1!important;visibility:visible!important;flex:none}
 .sg8-nl .wrap_checkbox .newsletter_field{position:static!important;padding:0!important}
+html.sg8-on{--navy:#231F20;--navy2:#3A3436;--gold:#B5924E;--gold2:#D8BD86;--wine:#8E6E33;--blush:#F6ECE8;--bg:#F7F3EC;--card:#fff;--text:#17171A;--mute:#6C6A66;--line:#E6E1D8;--r:18px}
 
 /* ===== product page, round 2: quantity + add in one row, add-ons as a neat list ===== */
 html body #sg8Box .product_quantity{display:flex!important;position:static!important;order:1;height:54px!important;width:auto!important;border:1px solid var(--line)!important;border-radius:12px!important;overflow:hidden;background:#fff}
