@@ -26,7 +26,7 @@ var WA='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-
 function cartCount(){var e=$('.cart_with_items_counter');var n=e?parseInt(e.textContent,10)||0:0;$$('[data-c]').forEach(function(x){x.hidden=!n;x.textContent=n})}
 
 function header(active){
- var q=new URLSearchParams(location.search).get('q')||'';
+ var q=new URLSearchParams(location.search).get('q')||'';if(/[?&]budget=/.test(location.search))q='';
  var top=document.createElement('div');top.className='sg8 sg8-top';
  top.innerHTML='<header class="hd"><div class="w row">'
  +'<button class="burger" id="sg8Open" aria-label="תפריט"><svg class="i"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
@@ -71,7 +71,7 @@ function home(){
  $('#tiles').innerHTML=ORDER.map(function(k){var d=dept(k);return '<a class="tile" href="'+cat(d.id)+'"><span class="c">'+ico(k)+'</span><b>'+d.t+'</b><span>'+SUBT[k]+'</span></a>'}).join('')
   +'<a class="tile" href="https://wa.me/97235700922"><span class="c">'+ico('designed')+'</span><b>להרכיב מתנה</b><span>נרכיב איתכם בוואטסאפ</span></a><a class="tile dark" href="/search/?q="><span class="c">'+ico('all')+'</span><b>כל המוצרים</b><span>חיפוש בכל החנות</span></a>';
  var BUD=[['0-100','עד','100','מתנה קטנה ומפנקת'],['100-200','100 עד','200','מתנה שמרשימה'],['200-300','200 עד','300','מתנה מושקעת'],['300-','מעל','300','מתנה יוקרתית']];
- var tl=$('#tiles');if(tl){var bs=document.createElement('section');bs.className='sec';bs.innerHTML='<div class="sh"><div><span class="k">קנייה לפי תקציב</span><h2>כמה תרצו להשקיע?</h2></div></div><div class="bud">'+BUD.map(function(x){return '<a href="/search/?q=&order=up_price&budget='+x[0]+'"><small>'+x[1]+'</small><b>'+x[2]+'<i>₪</i></b><span>'+x[3]+'</span></a>'}).join('')+'</div>';var ts=tl.closest('section');ts.parentNode.insertBefore(bs,ts.nextSibling)}
+ var tl=$('#tiles');if(tl){var bs=document.createElement('section');bs.className='sec';bs.innerHTML='<div class="sh"><div><span class="k">קנייה לפי תקציב</span><h2>כמה תרצו להשקיע?</h2></div></div><div class="bud">'+BUD.map(function(x){return '<a href="/search/?q=_&order=up_price&budget='+x[0]+'"><small>'+x[1]+'</small><b>'+x[2]+'<i>₪</i></b><span>'+x[3]+'</span></a>'}).join('')+'</div>';var ts=tl.closest('section');ts.parentNode.insertBefore(bs,ts.nextSibling)}
  rail('rH',422528,['חנוכה'],'חנוכה');rail('rD',422536,['מעוצב בחנות','g'],'מארז מעוצב');rail('rK',422574,null,'כלי בית');rail('rB',423383,null,'תינוקות');rail('rJ',422573,null,'יודאיקה');
  var T=new Date('2026-12-04T16:15:00+02:00'),d=Math.floor((T-Date.now())/864e5),el=$('#days');
  if(el){if(d===0)el.innerHTML='היום<small>נר ראשון הערב</small>';else if(d>0)el.innerHTML=d+'<small>'+(d===1?'יום לחנוכה':'ימים לחנוכה')+'</small>';else el.innerHTML='חג<small>חנוכה שמח</small>'}
