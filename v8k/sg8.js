@@ -68,13 +68,21 @@ function home(){
  H.classList.add('sg8-home');
  var m=document.createElement('div');m.className='sg8';m.innerHTML=HOME.replace(/\{IMG\}/g,IMG);
  var main=$('#main')||$('#bg_middle');main.insertBefore(m,main.firstChild);
+ // the store owner's own banners from Konimbo's banner slider replace the built-in campaign
+ var seen={},sl=$$('.slider_module .swiper-slide').map(function(x){var d=x.querySelector('img.desktop')||x.querySelector('img'),mb=x.querySelector('img.mobile'),a=x.querySelector('a');if(!d)return null;var u=d.getAttribute('src')||d.getAttribute('data-src');if(!u||seen[u])return null;seen[u]=1;return {d:u,m:mb?(mb.getAttribute('src')||mb.getAttribute('data-src')):u,h:a?a.getAttribute('href'):'',t:d.getAttribute('alt')||''}}).filter(Boolean);
+ var hero=m.querySelector('.hero');
+ if(sl.length&&hero){var hb=document.createElement('section');hb.className='hb';hb.setAttribute('aria-label','מבצעים');
+  hb.innerHTML=sl.map(function(x,i){var pic='<picture><source media="(max-width:767px)" srcset="'+esc(x.m)+'"><img src="'+esc(x.d)+'" alt="'+esc(x.t||'שיר מתנות')+'"'+(i?' loading="lazy"':'')+'></picture>';return x.h?'<a class="sl'+(i?'':' on')+'" href="'+esc(x.h)+'">'+pic+'</a>':'<div class="sl'+(i?'':' on')+'">'+pic+'</div>'}).join('')+(sl.length>1?'<div class="dots">'+sl.map(function(x,i){return '<button type="button" aria-label="באנר '+(i+1)+'"'+(i?'':' class="on"')+'></button>'}).join('')+'</div>':'');
+  hero.parentNode.replaceChild(hb,hero);
+  if(sl.length>1){var cur=0,its=hb.querySelectorAll('.sl'),ds=hb.querySelectorAll('.dots button'),go=function(n){its[cur].classList.remove('on');ds[cur].classList.remove('on');cur=(n+its.length)%its.length;its[cur].classList.add('on');ds[cur].classList.add('on')},tm=setInterval(function(){go(cur+1)},6000);
+   ds.forEach(function(b,i){b.onclick=function(){clearInterval(tm);go(i)}})}}
  $('#tiles').innerHTML=ORDER.map(function(k){var d=dept(k);return '<a class="tile" href="'+cat(d.id)+'"><span class="c">'+ico(k)+'</span><b>'+d.t+'</b><span>'+SUBT[k]+'</span></a>'}).join('')
   +'<a class="tile" href="https://wa.me/97235700922"><span class="c">'+ico('designed')+'</span><b>להרכיב מתנה</b><span>נרכיב איתכם בוואטסאפ</span></a><a class="tile dark" href="/search/?q="><span class="c">'+ico('all')+'</span><b>כל המוצרים</b><span>חיפוש בכל החנות</span></a>';
  rail('rH',422528,['חנוכה'],'חנוכה');rail('rD',422536,['מעוצב בחנות','g'],'מארז מעוצב');rail('rK',422574,null,'כלי בית');rail('rB',423383,null,'תינוקות');rail('rJ',422573,null,'יודאיקה');
  var T=new Date('2026-12-04T16:15:00+02:00'),d=Math.floor((T-Date.now())/864e5),el=$('#days');
  if(el){if(d===0)el.innerHTML='היום<small>נר ראשון הערב</small>';else if(d>0)el.innerHTML=d+'<small>'+(d===1?'יום לחנוכה':'ימים לחנוכה')+'</small>';else el.innerHTML='חג<small>חנוכה שמח</small>'}
  var n=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jerusalem'})),dy=n.getDay(),mm=n.getHours()*60+n.getMinutes(),o=$('#open');
- if(o)o.textContent=(dy<=4&&((mm>=600&&mm<1140)||(dy===4&&mm>=1200&&mm<1320)))?'פתוח עכשיו':'סגור עכשיו';
+ if(o)o.textContent=(dy<=4&&((mm>=600&&mm<(dy===2?960:1140))||(dy===4&&mm>=1200&&mm<1320)))?'פתוח עכשיו':'סגור עכשיו';
  arrows();
 }
 /* ---------- shared bits for the inner pages ---------- */

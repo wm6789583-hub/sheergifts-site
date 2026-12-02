@@ -781,3 +781,13 @@ html body #sg8Box .g8wrap{float:none!important;width:auto!important;max-width:no
 @media(max-width:980px){.sg8:not(#_) .hd .logo .lm .tg{display:block;font-size:11.5px;white-space:nowrap}.sg8:not(#_) .hd .logo img{height:44px}}
 /* no product counts on category pages */
 .sg8:not(#_) #sg8Count{display:none!important}
+
+/* home: the owner's own banners (Konimbo banner slider) */
+.sg8:not(#_) .hb{position:relative;border-radius:var(--r);overflow:hidden;margin:20px 0 8px;background:#231F20}
+.sg8:not(#_) .hb .sl{display:none}
+.sg8:not(#_) .hb .sl.on{display:block}
+.sg8:not(#_) .hb img{display:block;width:100%;height:auto}
+.sg8:not(#_) .hb .dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.sg8:not(#_) .hb .dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgb(255 255 255 / .55);cursor:pointer}
+.sg8:not(#_) .hb .dots button.on{background:var(--gold2);width:26px;border-radius:6px}
+@media(max-width:767px){.sg8:not(#_) .hb{margin-top:14px}}
