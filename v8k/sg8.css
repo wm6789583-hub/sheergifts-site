@@ -652,3 +652,7 @@ html.sg8-order #dynamic-carousel-client button,html.sg8-order #dynamic-carousel-
  html.sg8-order .cartTable .col3{display:none!important}
  .sg8 .ph .c{display:none}
 }
+html body #sg8Box .item_upgrades_with_images_image,html body #sg8Box .item_upgrades_with_images_table,html body #sg8Box .item_upgrades_with_images_table tbody,html body #sg8Box .item_upgrades_with_images_table tr,html body #sg8Box .item_upgrades_with_images_table td{width:56px!important;height:56px!important;min-height:0!important;max-height:56px;position:static!important;padding:0!important;margin:0!important;overflow:hidden;border-radius:8px}
+html body #sg8Box .item_upgrades_with_images_image img{position:static!important;margin:0!important;top:auto!important;left:auto!important;transform:none!important}
+html body #sg8Box label.checkbox input{width:22px!important;min-width:22px!important;height:22px!important}
+html body #sg8Box label.checkbox{min-height:0!important;height:auto!important}
