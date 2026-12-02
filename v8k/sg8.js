@@ -53,8 +53,8 @@ function footer(){
 }
 
 /* live products straight from the store's own category pages */
-function load(id){return fetch('/'+id,{credentials:'same-origin'}).then(function(r){return r.arrayBuffer()}).then(function(b){
- var t=new TextDecoder('windows-1255').decode(b);var d=new DOMParser().parseFromString(t,'text/html');
+function load(id){return fetch('/'+id,{credentials:'same-origin'}).then(function(r){var cs=((r.headers.get('content-type')||'').match(/charset=([\w-]+)/i)||[])[1]||document.characterSet||'utf-8';return r.arrayBuffer().then(function(b){return [b,cs]})}).then(function(x){
+ var t=new TextDecoder(x[1]).decode(x[0]);var d=new DOMParser().parseFromString(t,'text/html');
  return $$('.layout_list_item',d).map(function(x){var a=$('a[href*="/items/"]',x),im=$('img',x),h=$('h3',x),p=$('p.price',x);
   var price=p?(p.textContent.replace(/[^\d.,]/g,'').replace(/,/g,'')):'';
   return {href:a?a.getAttribute('href').trim():'#',img:im?im.getAttribute('src'):'',n:h?h.textContent.trim():'',p:price}}).filter(function(x){return x.n})})}
