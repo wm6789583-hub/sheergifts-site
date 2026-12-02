@@ -754,3 +754,4 @@ html.sg8-on #footer_group1.sg8-nl{margin-top:0!important}
  .sg8:not(#_) .svc>div{justify-content:flex-start}
  html body #sg8Box .giftline small{margin-right:0;flex-basis:100%;padding-right:30px}
 }
+@media(max-width:600px){.sg8:not(#_) .svc{grid-template-columns:1fr!important;gap:14px!important}.sg8:not(#_) .svc span{font-size:14px}}
