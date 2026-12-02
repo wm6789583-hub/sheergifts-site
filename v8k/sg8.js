@@ -193,7 +193,16 @@ function item(){
   $$('label.checkbox',up).forEach(function(l){var t=$('.item_upgrades_with_images_title',l);if(t&&GEN.test(t.textContent)){var i=$('input',l);if(i)i.checked=false;l.remove()}});
   $$('.item_upgrades_with_images, [id^=item_upgrades]',up).forEach(function(g){if(!$('input,select',g))g.style.display='none'})}
  if(up&&$('input,select',up))box.appendChild(up);else if(up)up.style.display='none';
- if(mp){var gl=document.createElement('div');gl.className='giftline';gl.innerHTML='<span class="c">'+ico('designed')+'</span><b>אריזת מתנה וכרטיס ברכה</b><small>את נוסח הברכה כותבים בעגלה</small>';box.appendChild(gl)}
+ /* gift wrap: the store's real "אריזת מתנה" upgrade, shown as two option cards like the mockup */
+ var wrapT=$$('#sg8Box .upgrades_form_fields .upgrade_topic_title').filter(function(t){return /אריזת מתנה/.test(t.textContent)})[0];
+ if(wrapT){var grp=wrapT.parentNode;grp.classList.add('g8wrap');
+  wrapT.innerHTML='<span class="c">'+ico('designed')+'</span><b>אריזת מתנה וכרטיס ברכה</b><small>לא חובה · את נוסח הברכה כותבים בעגלה</small>';
+  $$('label',grp).forEach(function(l){var i=$('input',l);if(!i)return;var p=+i.getAttribute('data-price')||0;
+   l.innerHTML='';l.appendChild(i);l.insertAdjacentHTML('beforeend','<b>'+esc(i.getAttribute('data-title')||i.value)+'</b><span>'+(p?'+ ₪'+fmt(p):'ללא תוספת תשלום')+'</span>');
+   /* a second click on the chosen card cancels it (so "no wrap" is always possible) */
+   var was=false;l.addEventListener('mousedown',function(){was=i.checked});l.addEventListener('touchstart',function(){was=i.checked},{passive:true});
+   l.addEventListener('click',function(e){if(was&&e.target===i){i.checked=false;was=false;i.dispatchEvent(new Event('change',{bubbles:true}))}})})}
+ else if(mp){var gl=document.createElement('div');gl.className='giftline';gl.innerHTML='<span class="c">'+ico('designed')+'</span><b>אריזת מתנה וכרטיס ברכה</b><small>את נוסח הברכה כותבים בעגלה</small>';box.appendChild(gl)}
  /* the store's quantity box shows 0 until used; show 1 like the real starting amount */
  setInterval(function(){$$('#sg8Box .amount_feed input').forEach(function(i){if(document.activeElement!==i&&(i.value==='0'||i.value===''))i.value='1'})},400);
  /* full-size photo for the big image (the store's "large" is only 375px wide) */
