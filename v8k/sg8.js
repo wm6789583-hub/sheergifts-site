@@ -30,11 +30,11 @@ function header(active){
  var top=document.createElement('div');top.className='sg8 sg8-top';
  top.innerHTML='<header class="hd"><div class="w row">'
  +'<button class="burger" id="sg8Open" aria-label="תפריט"><svg class="i"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
- +'<a class="logo" href="/" aria-label="שיר מתנות, לדף הבית"><div class="lm"><img src="'+IMG+'logo-mark-light.svg" alt="Sheer Gifts שיר מתנות"><i class="tg">מקום אחד, אלפי פריטים</i></div><span>מקום אחד, אלפי פריטים<small>מרדכי אנילביץ 8, בני ברק</small></span></a>'
+ +'<a class="logo" href="/" aria-label="שיר מתנות, לדף הבית"><div class="lm"><img src="'+IMG+'logo-mark-light.svg" alt="Sheer Gifts שיר מתנות"><i class="slg">מקום אחד, אלפי פריטים</i></div><span>מקום אחד, אלפי פריטים<small>מרדכי אנילביץ 8, בני ברק</small></span></a>'
  +'<form class="srch" action="/search/" method="get" role="search"><input name="q" value="'+esc(q)+'" placeholder="מה תרצו למצוא?" aria-label="חיפוש באתר"><button aria-label="חיפוש">'+ico('search')+'</button></form>'
  +'<div class="tools"><a class="tl wide" href="/#corp">'+ico('biz')+'מתנות לעסקים</a><a class="tl" href="/#visit">'+ico('pin')+'החנות</a><a class="tl" href="/contact">'+ico('phone')+'צור קשר</a><a class="tl cart" href="'+CART+'">'+ico('cart')+'עגלה<i data-c hidden>0</i></a></div>'
  +'</div><nav class="cats" aria-label="מחלקות"><div class="w">'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'" class="'+(k===active?'on ':'')+(k==='holidays'?'hot':'')+'">'+d.t+'</a>'}).join('')+'</div></nav></header>'
- +'<div class="drawer" id="sg8Drawer"><nav aria-label="תפריט נייד"><img src="'+IMG+'logo-mark-dark.svg" alt="שיר מתנות" style="height:64px;margin:4px auto 6px"><p class="tg" style="text-align:center;margin:0 0 12px">מקום אחד, אלפי פריטים</p>'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'">'+ico(k)+d.t+'</a>'}).join('')+'<a href="/#corp">'+ico('biz')+'מתנות לעסקים</a><a href="/contact">'+ico('phone')+'צור קשר</a><a href="'+CART+'">'+ico('cart')+'לעגלה</a></nav></div>';
+ +'<div class="drawer" id="sg8Drawer"><nav aria-label="תפריט נייד"><img src="'+IMG+'logo-mark-dark.svg" alt="שיר מתנות" style="height:64px;margin:4px auto 6px"><p class="slg" style="text-align:center;margin:0 0 12px">מקום אחד, אלפי פריטים</p>'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'">'+ico(k)+d.t+'</a>'}).join('')+'<a href="/#corp">'+ico('biz')+'מתנות לעסקים</a><a href="/contact">'+ico('phone')+'צור קשר</a><a href="'+CART+'">'+ico('cart')+'לעגלה</a></nav></div>';
  var sp=document.createElement('div');sp.innerHTML=SPRITE;document.body.insertBefore(sp.firstChild,document.body.firstChild);
  var w=$('#wrapper')||document.body.firstChild;
  w.parentNode.insertBefore(top,w);
@@ -69,7 +69,7 @@ function home(){
  var m=document.createElement('div');m.className='sg8';m.innerHTML=HOME.replace(/\{IMG\}/g,IMG);
  var main=$('#main')||$('#bg_middle');main.insertBefore(m,main.firstChild);
  $('#tiles').innerHTML=ORDER.map(function(k){var d=dept(k);return '<a class="tile" href="'+cat(d.id)+'"><span class="c">'+ico(k)+'</span><b>'+d.t+'</b><span>'+SUBT[k]+'</span></a>'}).join('')
-  +'<a class="tile" href="https://wa.me/97235700922"><span class="c">'+ico('designed')+'</span><b>להרכיב מתנה</b><span>נרכיב איתכם בוואטסאפ</span></a><a class="tile dark" href="/search/?q="><span class="c">'+ico('all')+'</span><b>כל המוצרים</b><span>חיפוש בכל החנות</span></a>';
+  +'<a class="tile" href="https://wa.me/97235700922"><span class="c">'+ico('designed')+'</span><b>להרכיב מתנה</b><span>נרכיב איתכם בוואטסאפ</span></a><a class="tile dark" href="/search/?q=_"><span class="c">'+ico('all')+'</span><b>כל המוצרים</b><span>חיפוש בכל החנות</span></a>';
  var BUD=[['0-100','עד','100','מתנה קטנה ומפנקת'],['100-200','100 עד','200','מתנה שמרשימה'],['200-300','200 עד','300','מתנה מושקעת'],['300-','מעל','300','מתנה יוקרתית']];
  var tl=$('#tiles');if(tl){var bs=document.createElement('section');bs.className='sec';bs.innerHTML='<div class="sh"><div><span class="k">קנייה לפי תקציב</span><h2>כמה תרצו להשקיע?</h2></div></div><div class="bud">'+BUD.map(function(x){return '<a href="/search/?q=_&order=down_price&budget='+x[0]+'"><small>'+x[1]+'</small><b>'+x[2]+'<i>₪</i></b><span>'+x[3]+'</span></a>'}).join('')+'</div>';var ts=tl.closest('section');ts.parentNode.insertBefore(bs,ts.nextSibling)}
  rail('rH',422528,['חנוכה'],'חנוכה');rail('rD',422536,['מעוצב בחנות','g'],'מארז מעוצב');rail('rK',422574,null,'כלי בית');rail('rB',423383,null,'תינוקות');rail('rJ',422573,null,'יודאיקה');

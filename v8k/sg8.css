@@ -775,10 +775,10 @@ html body #sg8Box #item_upgrades>h3,html body #sg8Box #upgrades{display:none!imp
 html body #sg8Box .g8wrap{float:none!important;width:auto!important;max-width:none!important;clear:both}
 
 /* slogan under the logo (the logo file itself carried only half of it) */
-.sg8:not(#_) .tg{display:block;font-style:normal;color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:.06em;line-height:1.2}
+.sg8:not(#_) .slg{display:block;font-style:normal;color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:.06em;line-height:1.2}
 .sg8:not(#_) .hd .logo .lm{display:flex;flex-direction:column;align-items:center;gap:4px}
-.sg8:not(#_) .hd .logo .lm .tg{display:none}
-@media(max-width:980px){.sg8:not(#_) .hd .logo .lm .tg{display:block;font-size:11.5px;white-space:nowrap}.sg8:not(#_) .hd .logo img{height:44px}}
+.sg8:not(#_) .hd .logo .lm .slg{display:none}
+@media(max-width:980px){.sg8:not(#_) .hd .logo .lm .slg{display:block;font-size:11.5px;white-space:nowrap}.sg8:not(#_) .hd .logo img{height:44px}}
 /* no product counts on category pages */
 .sg8:not(#_) #sg8Count{display:none!important}
 
