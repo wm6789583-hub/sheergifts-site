@@ -680,3 +680,43 @@ html.sg8-order body #selectsHook select#order_shipping_option_id,html.sg8-order 
 html.sg8-order body #selectsHook label#cart_shipping_option,html.sg8-order body #selectsHook label#cart_num_of_payments,html.sg8-order body #selectsHook label#city-picker{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important}
 html.sg8-order body #selectsHook select#order_shipping_option_id,html.sg8-order body #selectsHook select#order_num_of_payments{border:1.5px solid var(--line)!important;border-radius:12px!important;background:#fff!important}
 html.sg8-order body #selectsHook label#city-picker>div,html.sg8-order body #selectsHook label#city-picker>div>div{width:100%!important;max-width:none!important;align-self:stretch!important;height:50px!important}
+/* black-stripe fix: closed overlays are fully hidden, not just moved off-screen */
+.sg8 .drawer{visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.sg8 .drawer.on{visibility:visible;transition:opacity .3s,visibility 0s 0s}
+.sg8 .toast:not(.on){visibility:hidden}
+@media(min-width:981px){.sg8 .mbar,.sg8 .scrim{display:none!important}}
+@media(max-width:980px){
+ .sg8 .mbar{visibility:hidden;transition:transform .3s,visibility 0s .3s}
+ .sg8 .mbar.on{visibility:visible;transition:transform .3s,visibility 0s 0s}
+ .sg8 .flt{visibility:hidden;transition:transform .35s,visibility 0s .35s}
+ .sg8 .flt.on{visibility:visible;transition:transform .35s,visibility 0s 0s}
+ .sg8 .scrim{visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+ .sg8 .scrim.on{visibility:visible;transition:opacity .3s,visibility 0s 0s}
+}
+/* roomier product cards everywhere (home rails, category grid, "more from") */
+.sg8 .pc{padding:16px!important;border-radius:18px}
+.sg8 .pc .top{min-height:20px;margin-bottom:4px}
+.sg8 .pc .im{margin:6px 0 14px!important;border-radius:12px}
+.sg8 .pc h3{font-size:15px!important;line-height:1.45!important;min-height:2.9em;margin:0 0 4px!important}
+.sg8 .pc .pr{font-size:21px!important;margin:6px 0 16px!important}
+.sg8 .pc .cta{padding:12px 10px!important;font-size:14.5px!important;border-radius:10px}
+.sg8 .rail{gap:22px!important;grid-auto-columns:calc((100% - 3 * 22px) / 4)!important;padding:6px 2px 18px!important}
+.sg8 .g8grid{gap:24px!important}
+@media(max-width:1180px){.sg8 .g8grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:980px){
+ .sg8 .rail{grid-auto-columns:calc((100% - 2 * 18px) / 3)!important;gap:18px!important}
+ .sg8 .g8grid{gap:16px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ .sg8 .pc{padding:12px!important}
+ .sg8 .pc h3{font-size:14px!important}
+ .sg8 .pc .pr{font-size:18px!important;margin:4px 0 12px!important}
+ .sg8 .pc .cta{font-size:13px!important;padding:11px 6px!important}
+ .sg8 .rail{grid-auto-columns:62%!important;gap:14px!important}
+ .sg8 .g8grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+}
+/* customer club: centred on the page */
+html body #footer_group1.sg8-nl form.footer_newsletter{width:100%!important;max-width:1040px!important;margin:0 auto!important;left:auto!important;right:auto!important;float:none!important;box-sizing:border-box}
+html body #footer_group1.sg8-nl .element_general_contact_new{width:auto!important;max-width:none!important;margin:0!important;box-sizing:border-box;justify-content:center}
+html body #footer_group1.sg8-nl .wrap_contact_title1,html body #footer_group1.sg8-nl .wrap_contact_title2{text-align:center!important}
+html body #footer_group1.sg8-nl .contact_title1,html body #footer_group1.sg8-nl .contact_title2{text-align:center!important;width:auto!important;float:none!important}

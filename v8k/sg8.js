@@ -177,7 +177,12 @@ function item(){
  im.parentNode.insertBefore(x,im);
  var box=$('#sg8Box'),up=$('.wrap_show_upgrades_top',im),mp=$('.main_price_and_btn',im);
  if(mp)box.appendChild(mp);else box.hidden=true;
- if(up&&$('input,select',up))box.appendChild(up);
+ /* the same 3 add-ons are attached to every product in the store, so they look random:
+    hide those; add-ons set specially for a product still show */
+ if(up){var GEN=/פרלינים|דיפיוזר|פסגות מרלו/;
+  $$('label.checkbox',up).forEach(function(l){var t=$('.item_upgrades_with_images_title',l);if(t&&GEN.test(t.textContent)){var i=$('input',l);if(i)i.checked=false;l.remove()}});
+  $$('.item_upgrades_with_images, [id^=item_upgrades]',up).forEach(function(g){if(!$('input,select',g))g.style.display='none'})}
+ if(up&&$('input,select',up))box.appendChild(up);else if(up)up.style.display='none';
  /* the store's quantity box shows 0 until used; show 1 like the real starting amount */
  setInterval(function(){$$('#sg8Box .amount_feed input').forEach(function(i){if(document.activeElement!==i&&(i.value==='0'||i.value===''))i.value='1'})},400);
  /* full-size photo for the big image (the store's "large" is only 375px wide) */
