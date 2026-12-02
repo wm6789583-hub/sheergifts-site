@@ -804,3 +804,53 @@ html body #sg8Box .g8wrap{float:none!important;width:auto!important;max-width:no
 /* budget results: price order is fixed */
 html.sg8-bud .sg8:not(#_) #sg8Sort,html.sg8-bud .sg8:not(#_) #sg8FOpen,html.sg8-bud .sg8:not(#_) #sg8Flt{display:none!important}
 html.sg8-bud .sg8:not(#_) .lay{grid-template-columns:1fr!important}
+
+/* checkout fixes: order of blocks, pickup, summary, buttons */
+html.sg8-order #layout_order .bg_layout_middle{grid-template-areas:"cart sum" "pay sum" "form sum" "more sum"!important}
+html.sg8-order #order_show_payment:before,html.sg8-order #order_show_cart:before,html.sg8-order #order_elements_group1:before{position:static!important;width:auto!important;height:auto!important;float:none!important;transform:none!important;left:auto!important;right:auto!important;top:auto!important;line-height:1.3!important;white-space:nowrap}
+html.sg8-order #order_show_payment:before{content:"איך תרצו לקבל את ההזמנה?"!important}
+html.sg8-order #selectsHook .cart_coupon{order:9;padding-top:14px!important;border-top:1px dashed var(--line)!important}
+html.sg8-order #selectsHook #city-picker{order:1}html.sg8-order #selectsHook .konimbo-ui__shipping-with-cities__notice-text{order:0}
+html.sg8-order #selectsHook #cart_shipping_option{order:2}html.sg8-order #selectsHook .externalShipping{order:3}html.sg8-order #selectsHook #cart_num_of_payments{order:4}
+html.sg8-order .personal_details label[style*="none"],html.sg8-order .shipping_details label[style*="none"],html.sg8-order .more_fields label[style*="none"]{display:none!important}
+html.sg8-order.sg8-pickup .shipping_details{display:none!important}
+html.sg8-order .sg8-pick{display:none}
+html.sg8-order.sg8-pickup .sg8-pick{display:flex;flex-direction:column;gap:4px;background:#fdfaf4;border:1px solid #ead9b6;border-radius:12px;padding:14px 16px;margin:0 0 4px;font-size:15px;color:var(--text);line-height:1.6}
+html.sg8-order .sg8-pick b{font-size:18px;font-weight:900}
+html.sg8-order.sg8-pickup .konimbo-ui__shipping-with-cities__notice-text{display:none!important}
+/* cart table */
+html.sg8-order .cartTable .col3,html.sg8-order .cartTable .col4{white-space:nowrap!important;width:1%}
+html.sg8-order .cartTable thead .col3{white-space:normal!important;min-width:64px}
+html.sg8-order .cartTable .col2 span{display:block;margin-top:4px;color:var(--mute)!important;font-size:12.5px!important;text-align:center}
+html.sg8-order .cartTable .col5{width:1%}
+html.sg8-order .cartTable .col5 a.remove{display:inline-grid!important;place-items:center;width:34px!important;height:34px!important;border-radius:9px;border:1px solid var(--line)!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236C6A66' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3'/%3E%3C/svg%3E") center/18px no-repeat!important;font-size:0!important;text-indent:-999px;overflow:hidden}
+html.sg8-order .cartTable .col5 a.remove:hover{border-color:var(--wine)!important}
+/* summary */
+html.sg8-order .summery>b:not(:first-child),html.sg8-order .summery>em{display:none!important}
+html.sg8-order.sg8-noint .interest_table,html.sg8-order.sg8-noint .interest_table_read_more{display:none!important}
+html.sg8-order .sg8-sum{display:flex;flex-direction:column;gap:10px;padding:14px 0 4px;border-top:1px solid var(--line)}
+html.sg8-order .sg8-sum .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px;color:var(--text)}
+html.sg8-order .sg8-sum .r span{color:var(--mute)}
+html.sg8-order .sg8-sum .r b{font-weight:700;white-space:nowrap}
+html.sg8-order .sg8-sum .r.t{border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+html.sg8-order .sg8-sum .r.t span{color:var(--text);font-weight:800;font-size:17px}
+html.sg8-order .sg8-sum .r.t b{font-size:28px;font-weight:900}
+html.sg8-order .sg8-sum .np{margin:0;font-size:14px;color:var(--mute);text-align:left}
+html.sg8-order body #order_show_order_summery #summery-buttons{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important}
+html.sg8-order body #order_show_order_summery #summery-buttons .smallButton{width:100%!important;max-width:none!important;flex:none!important;display:block!important}
+html.sg8-order body #order_show_order_summery #summery-buttons .smallButton a{width:100%!important;max-width:none!important;white-space:nowrap;box-sizing:border-box!important;text-indent:0!important;background-image:none!important}
+html.sg8-order #summery-buttons>span{display:none!important}
+html.sg8-order #contract_description{display:flex!important;align-items:flex-start;gap:10px;line-height:1.55!important;margin:12px 0 0!important;padding:12px 14px!important;border-radius:12px;background:var(--bg);cursor:pointer;float:none!important;width:auto!important}
+html.sg8-order #contract_description input#contract_checkbox{width:20px!important;height:20px!important;min-width:20px;margin:1px 0 0!important;accent-color:var(--gold);cursor:pointer;position:static!important;opacity:1!important;display:block!important}
+html.sg8-order #contract_description,html.sg8-order #contract_description a{font-size:14px!important;color:var(--text)!important}
+html.sg8-order #contract_description ul{display:none!important}
+html.sg8-order #order_show_order_summery{display:flex;flex-direction:column}
+html.sg8-order #order_show_order_summery .summery{order:0}
+/* carousel sits under the checkout, full width */
+html.sg8-order #dynamic-carousel-client{max-width:1360px;margin:28px auto 0!important;padding:0 clamp(14px,2.4vw,28px)!important;box-sizing:border-box;float:none!important;width:auto!important;overflow:hidden}
+@media(max-width:980px){
+ html.sg8-order #layout_order .bg_layout_middle{grid-template-areas:"cart" "pay" "form" "more" "sum"!important}
+ html.sg8-order .cartTable tbody tr{grid-template-columns:1fr auto auto!important;align-items:center}
+ html.sg8-order .cartTable .col5{grid-row:2;grid-column:3}
+ html.sg8-order .cartTable .col2 span{display:none}
+}

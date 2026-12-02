@@ -15,7 +15,7 @@ var HOME="<main class=\"w\"><!-- HERO -->\n<section class=\"hero\">\n<a class=\"
 var ORDER=['designed','holidays','kitchen','judaica','baby','decor','textile','his_her','catering','games'];
 var SUBT={designed:'לכל שמחה',holidays:'חנוכה ועוד',kitchen:'הגשה וקריסטל',judaica:'לשולחן השבת',baby:'לתינוק וליולדת',decor:'נוי וריח',textile:'מפות ומגבות',his_her:'תכשיטים ואקססוריז',catering:'כיבוד ופרלינים',games:'עץ, חברה ויצירה'};
 var PHOTO={designed:'24',holidays:'16',kitchen:'03',judaica:'18',baby:'37',decor:'14',textile:'13',his_her:'38',games:'47'};
-var CART='https://secure.konimbo.co.il/orders/sheergifts/new';
+var CART='/orders/sheergifts/new';
 var dept=function(k){for(var i=0;i<DEPTS.length;i++)if(DEPTS[i].k===k)return DEPTS[i]};
 var cat=function(id){return '/'+id};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -257,7 +257,34 @@ function contact(){
 }
 function order(){
  H.classList.add('sg8-order');
- head('העגלה שלי','סיום ההזמנה','בודקים את המוצרים, ממלאים פרטים למשלוח, ומשלמים בצורה מאובטחת.',null);
+ head('העגלה שלי','סיום ההזמנה','בודקים את המוצרים, בוחרים משלוח, ממלאים פרטים ומשלמים בצורה מאובטחת.',null);
+ var mid=$('#layout_order .bg_layout_middle');
+ /* the "maybe add" carousel goes under the whole checkout, so the sticky summary never covers it */
+ var up=$('#dynamic-carousel-client');if(up&&mid)mid.parentNode.insertBefore(up,mid.nextSibling);
+ /* pickup or delivery: the store's old script fills the address with "1" for pickup, we hide it and clean it after */
+ var sel=$('#order_shipping_option_id'),sd=$('.shipping_details');
+ if(sd&&!$('#sg8Pick')){var n=document.createElement('div');n.id='sg8Pick';n.className='sg8-pick';n.innerHTML='<b>איסוף עצמי מהחנות</b><span>מרדכי אנילביץ 8, בני ברק · א׳–ה׳ 10:00–19:00 · ג׳ עד 16:00 · ה׳ גם 20:00–22:00</span><span>נודיע לכם כשההזמנה מוכנה לאיסוף.</span>';sd.parentNode.insertBefore(n,sd)}
+ var AD='#order_city,#order_street,#order_street_number,#order_apartment,#order_zip_code,#order_post_office_box,#order_note,#additional_input750532,#additional_input853081,#additional_input853082';
+ var mode=function(){if(!sel)return;var o=sel.options[sel.selectedIndex],pick=!!o&&/איסוף עצמי/.test(o.text);H.classList.toggle('sg8-pickup',pick);
+  if(!pick)$$(AD).forEach(function(i){if(i.value==='1')i.value=''})};
+ if(sel){sel.addEventListener('change',function(){setTimeout(mode,30)});if(window.jQuery)jQuery(sel).on('change',function(){setTimeout(mode,30)})}
+ setTimeout(mode,300);setInterval(mode,1500);
+ /* clear summary: shipping, total and payments in plain words */
+ var sm=$('#order_show_order_summery .summery');
+ if(sm&&!$('#sg8Sum')){var box=document.createElement('div');box.id='sg8Sum';box.className='sg8-sum';var t=sm.querySelector('b');if(t&&t.nextSibling)sm.insertBefore(box,t.nextSibling);else sm.appendChild(box)}
+ var nis=function(x){return (Math.round(x*100)/100).toLocaleString('he-IL')+' ₪'};
+ var paint=function(){var box=$('#sg8Sum');if(!box)return;
+  var sh=($('.dynamic_shipping')||{}).textContent||'',dp=($('.dynamic_payments')||{}).textContent||'';
+  var m=sh.match(/^(.*?)\s*-\s*([\d.,]+)\s*₪/),shN=m?m[1].trim():sh.trim(),shP=m?+m[2].replace(/,/g,''):0;
+  var pm=dp.match(/(\d+)\s*x\s*([\d.,]+)\s*=\s*([\d.,]+)/),tot=pm?+pm[3].replace(/,/g,''):0,np=pm?+pm[1]:1,per=pm?+pm[2].replace(/,/g,''):tot;
+  var items=0;$$('.cartTable tbody tr.line_item_tr .col4').forEach(function(c){var v=+(c.textContent.replace(/[^\d.]/g,''));if(v)items+=v});
+  var h='<div class="r"><span>מוצרים</span><b>'+nis(items||tot-shP)+'</b></div><div class="r"><span>'+esc(shN||'משלוח')+'</span><b>'+(shP?nis(shP):'חינם')+'</b></div><div class="r t"><span>סה״כ לתשלום</span><b>'+nis(tot)+'</b></div>'+(np>1?'<p class="np">ב-'+np+' תשלומים של '+nis(per)+'</p>':'');
+  if(box.getAttribute('data-h')!==h){box.innerHTML=h;box.setAttribute('data-h',h)}};
+ paint();setInterval(paint,800);
+ /* interest table only matters when there is interest */
+ var it=$('.interest_table');if(it&&!/[1-9]/.test(($('.interest_by_payment_num .interest')||{}).textContent||'0')&&!$$('.all_interest .interest').some(function(x){return /[1-9]/.test(x.textContent)}))H.classList.add('sg8-noint');
+ /* terms checkbox: a real label next to the buttons */
+ var cd=$('#contract_description'),cb=$('#contract_checkbox');if(cd&&cb){cd.addEventListener('click',function(e){if(e.target===cd)cb.checked=!cb.checked})}
 }
 
 function go(){
