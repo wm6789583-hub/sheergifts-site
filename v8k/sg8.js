@@ -44,7 +44,7 @@ function header(active){
 function footer(){
  var ft=document.createElement('div');ft.className='sg8';
  ft.innerHTML='<footer class="ft"><div class="w"><div class="cols">'
- +'<div><img src="'+IMG+'logo-light.svg" alt="Sheer Gifts שיר מתנות · מקום אחד, אלפי פריטים" style="height:120px;width:auto"><p style="margin-top:16px;color:rgb(255 255 255 / .7);font-size:15px">מרדכי אנילביץ 8, בני ברק<br>א׳–ה׳ 10:00–19:00 · ה׳ גם 20:00–22:00<br><a href="tel:035700922">03-5700922</a></p></div>'
+ +'<div><img src="'+IMG+'logo-light.svg" alt="Sheer Gifts שיר מתנות · מקום אחד, אלפי פריטים" style="height:120px;width:auto"><p style="margin-top:16px;color:rgb(255 255 255 / .7);font-size:15px">מרדכי אנילביץ 8, בני ברק<br>א׳–ה׳ 10:00–19:00 · ג׳ עד 16:00 · ה׳ גם 20:00–22:00<br><a href="tel:035700922">03-5700922</a></p></div>'
  +'<div><h4>מתנות</h4><ul><li><a href="'+cat(422536)+'">מתנות מעוצבות</a></li><li><a href="'+cat(403465)+'">קייטרינג בוטיק</a></li><li><a href="'+cat(422572)+'">חגים</a></li><li><a href="/#corp">מתנות לעסקים</a></li></ul></div>'
  +'<div><h4>לבית</h4><ul><li><a href="'+cat(422574)+'">כלי בית</a></li><li><a href="'+cat(422573)+'">יודאיקה</a></li><li><a href="'+cat(422499)+'">אקססוריז לבית</a></li><li><a href="'+cat(423383)+'">תינוקות</a></li></ul></div>'
  +'<div><h4>מידע ושירות</h4><ul><li><a href="/contact">צור קשר</a></li><li><a href="/pages/49332">מדיניות משלוחים</a></li><li><a href="/pages/49331">מדיניות פרטיות</a></li><li><a href="/pages/49380">הצהרת נגישות</a></li></ul></div>'
@@ -180,7 +180,7 @@ function item(){
   +'<li><b>כרטיס ברכה</b><span>כרטיס ברכה מעוצב. את הנוסח כותבים בעגלה</span></li></ul></div></details>'
   +(lead?'<details><summary>'+ico('card')+'על המוצר</summary><div class="in"><p>'+esc(lead)+'</p></div></details>':'')
   +'<details><summary>'+ico('chat')+'שאלה על המוצר?</summary><div class="in"><p>נשמח לעזור, גם בהתאמה לאירוע ולתקציב. <a href="'+esc(waH)+'">לכתוב לנו בוואטסאפ</a> או להתקשר <a href="tel:035700922">03-5700922</a>.</p></div></details></div>'
-  +'<div class="shop"><img src="'+IMG+'10.webp" alt="החנות של שיר מתנות בבני ברק"><div><small>רוצים לראות מקרוב?</small><b>בואו לחנות בבני ברק</b><span>מרדכי אנילביץ 8 · א׳–ה׳ 10:00–19:00</span></div></div>'
+  +'<div class="shop"><img src="'+IMG+'10.webp" alt="החנות של שיר מתנות בבני ברק"><div><small>רוצים לראות מקרוב?</small><b>בואו לחנות בבני ברק</b><span>מרדכי אנילביץ 8 · א׳–ה׳ 10:00–19:00 · ג׳ עד 16:00 · ה׳ גם 20:00–22:00</span></div></div>'
   +'</div></div>'
   +(catC?'<section class="sec" id="sg8SameS"><div class="sh"><div><span class="k">מאותו מדף</span><h2>עוד '+esc(catC[1])+'</h2></div><div class="arw" data-for="sg8Same">'+ARW+'</div></div><div class="rail" id="sg8Same"></div></section>':'')
   +'<section class="sec">'+svcBlock()+'</section></div>';
