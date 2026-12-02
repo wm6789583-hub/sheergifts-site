@@ -676,3 +676,4 @@ html.sg8-order .cart_coupon_with_email_toggle_link,html.sg8-order span.cart_coup
 html.sg8-order .cart_coupon_link{display:block!important}
 html.sg8-order #check_coupon_link{display:inline-flex!important;width:auto!important;align-items:center;height:40px;padding:0 18px;border-radius:10px;border:1.5px solid var(--gold)!important;color:var(--text)!important;font-weight:800!important;text-decoration:none!important}
 html.sg8-order .cart_coupon>p:empty{display:none!important}
+html.sg8-order body #selectsHook select#order_shipping_option_id,html.sg8-order body #selectsHook select#order_num_of_payments{height:50px!important;min-height:50px!important;line-height:normal!important;padding:0 14px!important;font-size:16px!important;overflow:hidden}
