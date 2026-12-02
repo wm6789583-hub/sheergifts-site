@@ -68,16 +68,10 @@ function home(){
  H.classList.add('sg8-home');
  var m=document.createElement('div');m.className='sg8';m.innerHTML=HOME.replace(/\{IMG\}/g,IMG);
  var main=$('#main')||$('#bg_middle');main.insertBefore(m,main.firstChild);
- // the store owner's own banners from Konimbo's banner slider replace the built-in campaign
- var seen={},sl=$$('.slider_module .swiper-slide').map(function(x){var d=x.querySelector('img.desktop')||x.querySelector('img'),mb=x.querySelector('img.mobile'),a=x.querySelector('a');if(!d)return null;var u=d.getAttribute('src')||d.getAttribute('data-src');if(!u||seen[u])return null;seen[u]=1;return {d:u,m:mb?(mb.getAttribute('src')||mb.getAttribute('data-src')):u,h:a?a.getAttribute('href'):'',t:d.getAttribute('alt')||''}}).filter(Boolean);
- var hero=m.querySelector('.hero');
- if(sl.length&&hero){var hb=document.createElement('section');hb.className='hb';hb.setAttribute('aria-label','מבצעים');
-  hb.innerHTML=sl.map(function(x,i){var pic='<picture><source media="(max-width:767px)" srcset="'+esc(x.m)+'"><img src="'+esc(x.d)+'" alt="'+esc(x.t||'שיר מתנות')+'"'+(i?' loading="lazy"':'')+'></picture>';return x.h?'<a class="sl'+(i?'':' on')+'" href="'+esc(x.h)+'">'+pic+'</a>':'<div class="sl'+(i?'':' on')+'">'+pic+'</div>'}).join('')+(sl.length>1?'<div class="dots">'+sl.map(function(x,i){return '<button type="button" aria-label="באנר '+(i+1)+'"'+(i?'':' class="on"')+'></button>'}).join('')+'</div>':'');
-  hero.parentNode.replaceChild(hb,hero);
-  if(sl.length>1){var cur=0,its=hb.querySelectorAll('.sl'),ds=hb.querySelectorAll('.dots button'),go=function(n){its[cur].classList.remove('on');ds[cur].classList.remove('on');cur=(n+its.length)%its.length;its[cur].classList.add('on');ds[cur].classList.add('on')},tm=setInterval(function(){go(cur+1)},6000);
-   ds.forEach(function(b,i){b.onclick=function(){clearInterval(tm);go(i)}})}}
  $('#tiles').innerHTML=ORDER.map(function(k){var d=dept(k);return '<a class="tile" href="'+cat(d.id)+'"><span class="c">'+ico(k)+'</span><b>'+d.t+'</b><span>'+SUBT[k]+'</span></a>'}).join('')
   +'<a class="tile" href="https://wa.me/97235700922"><span class="c">'+ico('designed')+'</span><b>להרכיב מתנה</b><span>נרכיב איתכם בוואטסאפ</span></a><a class="tile dark" href="/search/?q="><span class="c">'+ico('all')+'</span><b>כל המוצרים</b><span>חיפוש בכל החנות</span></a>';
+ var BUD=[['0-100','עד','100','מתנה קטנה ומפנקת'],['100-200','100 עד','200','מתנה שמרשימה'],['200-300','200 עד','300','מתנה מושקעת'],['300-','מעל','300','מתנה יוקרתית']];
+ var tl=$('#tiles');if(tl){var bs=document.createElement('section');bs.className='sec';bs.innerHTML='<div class="sh"><div><span class="k">קנייה לפי תקציב</span><h2>כמה תרצו להשקיע?</h2></div></div><div class="bud">'+BUD.map(function(x){return '<a href="/search/?q=&order=up_price&budget='+x[0]+'"><small>'+x[1]+'</small><b>'+x[2]+'<i>₪</i></b><span>'+x[3]+'</span></a>'}).join('')+'</div>';var ts=tl.closest('section');ts.parentNode.insertBefore(bs,ts.nextSibling)}
  rail('rH',422528,['חנוכה'],'חנוכה');rail('rD',422536,['מעוצב בחנות','g'],'מארז מעוצב');rail('rK',422574,null,'כלי בית');rail('rB',423383,null,'תינוקות');rail('rJ',422573,null,'יודאיקה');
  var T=new Date('2026-12-04T16:15:00+02:00'),d=Math.floor((T-Date.now())/864e5),el=$('#days');
  if(el){if(d===0)el.innerHTML='היום<small>נר ראשון הערב</small>';else if(d>0)el.innerHTML=d+'<small>'+(d===1?'יום לחנוכה':'ימים לחנוכה')+'</small>';else el.innerHTML='חג<small>חנוכה שמח</small>'}
@@ -104,6 +98,8 @@ function category(){
  var kh=$('#layout_x_category h1'),bc=konCrumbs();
  var title=search?'תוצאות עבור "'+q+'"':(sub||(D&&D.id===id&&D.t)||(kh&&kh.textContent.trim())||(bc.length?bc[bc.length-1][1]:''));
  var list=items(document);
+ var BG=search&&(U.searchParams.get('budget')||'').match(/^(\d+)-(\d*)$/),bmin=BG?+BG[1]:0,bmax=BG&&BG[2]?+BG[2]:Infinity,done=false;
+ if(BG){title=bmax===Infinity?'מתנות מעל '+bmin+' ₪':(bmin?'מתנות '+bmin+'–'+bmax+' ₪':'מתנות עד '+bmax+' ₪');H.classList.add('sg8-bud')}
  var m=(document.body.textContent||'').match(/תוצאות:\s*([\d,]+)/),total=m?+m[1].replace(/,/g,''):0;
  var last=Math.max.apply(null,[cur].concat($$('.pagination a').map(function(a){var x=(a.getAttribute('href')||'').match(/page=(\d+)/);return x?+x[1]:1})));
  if(!total&&last===1)total=list.length;
@@ -114,12 +110,12 @@ function category(){
  var SORT=[['','מומלץ'],['down_created_at','חדש באתר'],['up_price','מחיר: מהנמוך לגבוה'],['down_price','מחיר: מהגבוה לנמוך']];
  var pageUrl=function(n){var u=new URL(location.href);u.searchParams.set('page',n);return u.pathname+u.search};
  var sortUrl=function(v){var u=new URL(location.href);u.searchParams.delete('page');if(v)u.searchParams.set('order',v);else u.searchParams.delete('order');return u.pathname+u.search};
- var img=search?IMG+'10.webp':(D?IMG+'dh-'+D.k+'.webp':IMG+'10.webp');
- var crumbList=search?[['/','דף הבית'],['','חיפוש']]:bc;
- var lead=search?'מוצרים שמתאימים לחיפוש':(D&&!sub&&D.id===id?D.line:'');
+ var img=BG?IMG+'dh-designed.webp':search?IMG+'10.webp':(D?IMG+'dh-'+D.k+'.webp':IMG+'10.webp');
+ var crumbList=BG?[['/','דף הבית'],['','קנייה לפי תקציב']]:search?[['/','דף הבית'],['','חיפוש']]:bc;
+ var lead=BG?'מכל החנות, מהזול ליקר':search?'מוצרים שמתאימים לחיפוש':(D&&!sub&&D.id===id?D.line:'');
  var box=document.createElement('div');box.className='sg8 sg8-cat';
  box.innerHTML='<div class="w">'+crumbs(crumbList)
-  +'<section class="dh"><img src="'+img+'" alt=""><div class="t">'+(D&&!search?'<span class="ic">'+ico(D.k)+'</span>':'')+'<small>'+esc(search?'חיפוש באתר':(D?D.t:'שיר מתנות'))+'</small><h1>'+esc(title)+'</h1>'+(lead?'<p>'+esc(lead)+'</p>':'')+'</div></section>'
+  +'<section class="dh"><img src="'+img+'" alt=""><div class="t">'+(D&&!search?'<span class="ic">'+ico(D.k)+'</span>':'')+'<small>'+esc(BG?'קנייה לפי תקציב':search?'חיפוש באתר':(D?D.t:'שיר מתנות'))+'</small><h1>'+esc(title)+'</h1>'+(lead?'<p>'+esc(lead)+'</p>':'')+'</div></section>'
   +(subs.length>1?'<nav class="subs" aria-label="תת-מחלקות">'+subs.map(function(s){return '<a href="'+esc(s[0])+'"'+(s[2]?' class="on"':'')+'>'+esc(s[1])+'</a>'}).join('')+'</nav>':'')
   +'<div class="lay"><aside class="flt" id="sg8Flt" aria-label="מיון וסינון"><button class="shut" id="sg8Shut" aria-label="סגירה">'+ico('x')+'</button><h3>מיון וסינון</h3>'
   +'<div class="fg"><h3>מיון</h3>'+SORT.map(function(s){return '<label><input type="radio" name="sg8o" value="'+s[0]+'"'+(s[0]===order?' checked':'')+'>'+s[1]+'</label>'}).join('')+'</div>'
@@ -135,13 +131,22 @@ function category(){
   $('#sg8Count').innerHTML='';
   if(!list.length){grid.innerHTML='';more.innerHTML='<div class="empty" style="width:100%"><h2>לא מצאנו מוצרים כאלה</h2><p>'+(search?'נסו מילה אחרת, או כתבו לנו ונבדוק מה יש בחנות.':'כתבו לנו ונבדוק מה יש בחנות.')+'</p><a href="https://wa.me/97235700922">לשאול בוואטסאפ</a></div>';return}
   grid.innerHTML=list.map(function(p){return card(p,null,p.c)}).join('');
-  more.innerHTML=next<=last?'<span>מוצגים '+list.length+(total?' מתוך '+fmt(total):'')+'</span><button id="sg8MoreB">להציג עוד</button>':'';
+  more.innerHTML=next<=last&&!done?'<button id="sg8MoreB">להציג עוד</button>':'';
  }
- draw();
+ /* budget: the store is sorted by price, so jump to the first page in range and stop past the top */
+ var inR=function(x){var v=+x.p;return v>0&&v>=bmin&&v<=bmax};
+ var take=function(arr){if(arr.some(function(x){return +x.p>bmax}))done=true;return arr.filter(inR)};
+ var pg=function(n){return n===1?Promise.resolve(items(document)):fetchDoc(pageUrl(n)).then(items)};
+ if(BG){list=[];grid.innerHTML='<p style="padding:20px;color:#6C6A66">טוען מתנות בתקציב…</p>';
+  var lo=1,hi=last,start=1;
+  var find=function(){if(lo>hi)return Promise.resolve(start);var mid=(lo+hi)>>1;return pg(mid).then(function(a){var top=a.length?+a[a.length-1].p:0;if(top>=bmin){start=mid;hi=mid-1}else lo=mid+1;return find()})};
+  var fill=function(n){return pg(n).then(function(a){list=list.concat(take(a));next=n+1;if(!a.length)done=true;if(!done&&list.length<12&&next<=last)return fill(next)})};
+  (bmin?find():Promise.resolve(1)).then(function(st){return fill(st)}).then(draw).catch(draw);
+ } else draw();
  /* big departments show no total: count it from the last page */
  if(!total&&last>1&&cur===1){var per=list.length;fetchDoc(pageUrl(last)).then(function(d){total=(last-1)*per+items(d).length;draw()}).catch(function(){})}
  more.addEventListener('click',function(e){if(e.target.id!=='sg8MoreB'||busy)return;busy=true;e.target.textContent='טוען…';
-  fetchDoc(pageUrl(next)).then(function(d){list=list.concat(items(d));next++;busy=false;draw()}).catch(function(){busy=false;e.target.textContent='להציג עוד'})});
+  fetchDoc(pageUrl(next)).then(function(d){var a=items(d);list=list.concat(BG?take(a):a);if(BG&&!a.length)done=true;next++;busy=false;draw()}).catch(function(){busy=false;e.target.textContent='להציג עוד'})});
  var go2=function(v){location.href=sortUrl(v)};
  $('#sg8Sort').onchange=function(e){go2(e.target.value)};
  $('#sg8Flt').addEventListener('change',function(e){if(e.target.name==='sg8o')go2(e.target.value)});
