@@ -260,7 +260,7 @@ function order(){
  head('העגלה שלי','סיום ההזמנה','בודקים את המוצרים, בוחרים משלוח, ממלאים פרטים ומשלמים בצורה מאובטחת.',null);
  var mid=$('#layout_order .bg_layout_middle');
  /* the "maybe add" carousel goes under the whole checkout, so the sticky summary never covers it */
- var up=$('#dynamic-carousel-client');if(up&&mid)mid.parentNode.insertBefore(up,mid.nextSibling);
+ var mvUp=function(){var up=$('#dynamic-carousel-client');if(up&&mid&&up.parentNode===mid)mid.parentNode.insertBefore(up,mid.nextSibling)};mvUp();setInterval(mvUp,700);
  /* pickup or delivery: the store's old script fills the address with "1" for pickup, we hide it and clean it after */
  var sel=$('#order_shipping_option_id'),sd=$('.shipping_details');
  if(sd&&!$('#sg8Pick')){var n=document.createElement('div');n.id='sg8Pick';n.className='sg8-pick';n.innerHTML='<b>איסוף עצמי מהחנות</b><span>מרדכי אנילביץ 8, בני ברק · א׳–ה׳ 10:00–19:00 · ג׳ עד 16:00 · ה׳ גם 20:00–22:00</span><span>נודיע לכם כשההזמנה מוכנה לאיסוף.</span>';sd.parentNode.insertBefore(n,sd)}
