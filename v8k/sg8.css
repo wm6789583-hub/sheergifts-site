@@ -936,7 +936,7 @@ html.sg8-zoom-on,html.sg8-zoom-on body{overflow:hidden!important}
 .sg8:not(#_) .pk-ic svg{width:17px;height:17px}
 .sg8:not(#_) .pk-add{font:inherit;border:1px dashed var(--gold,#B5924E);background:#FBF6EC;color:var(--wine,#8E6E33);border-radius:12px;padding:8px;cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
 .sg8:not(#_) .pk-add svg{width:16px;height:16px}
-.sg8:not(#_) .pk-why{font-size:15px;margin:0;background:var(--bg,#F7F3EC);border-radius:12px;padding:10px 12px}
+.sg8:not(#_) .pk-why{display:none!important;font-size:15px;margin:0;background:var(--bg,#F7F3EC);border-radius:12px;padding:10px 12px}
 .sg8:not(#_) .pk-why b{color:var(--wine,#8E6E33)}
 .sg8:not(#_) .pk-wr{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
 .sg8:not(#_) .pk-wr legend{font-weight:700;font-size:15px;margin-bottom:6px;color:var(--navy);padding:0}
