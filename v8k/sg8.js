@@ -33,8 +33,8 @@ function header(active){
  +'<a class="logo" href="/" aria-label="שיר מתנות, לדף הבית"><div class="lm"><img src="'+IMG+'logo-mark-light.svg" alt="Sheer Gifts שיר מתנות"><i class="slg">מקום אחד, אלפי פריטים</i></div><span>מקום אחד, אלפי פריטים<small>מרדכי אנילביץ 8, בני ברק</small></span></a>'
  +'<form class="srch" action="/search/" method="get" role="search"><input name="q" value="'+esc(q)+'" placeholder="מה תרצו למצוא?" aria-label="חיפוש באתר"><button aria-label="חיפוש">'+ico('search')+'</button></form>'
  +'<div class="tools"><a class="tl wide" href="/#corp">'+ico('biz')+'מתנות לעסקים</a><a class="tl" href="/#visit">'+ico('pin')+'החנות</a><a class="tl" href="/contact">'+ico('phone')+'צור קשר</a><a class="tl cart" href="'+CART+'">'+ico('cart')+'עגלה<i data-c hidden>0</i></a></div>'
- +'</div><nav class="cats" aria-label="מחלקות"><div class="w">'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'" class="'+(k===active?'on ':'')+(k==='holidays'?'hot':'')+'">'+d.t+'</a>'}).join('')+'</div></nav></header>'
- +'<div class="drawer" id="sg8Drawer"><nav aria-label="תפריט נייד"><img src="'+IMG+'logo-mark-dark.svg" alt="שיר מתנות" style="height:64px;margin:4px auto 6px"><p class="slg" style="text-align:center;margin:0 0 12px">מקום אחד, אלפי פריטים</p>'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'">'+ico(k)+d.t+'</a>'}).join('')+'<a href="/#corp">'+ico('biz')+'מתנות לעסקים</a><a href="/contact">'+ico('phone')+'צור קשר</a><a href="'+CART+'">'+ico('cart')+'לעגלה</a></nav></div>';
+ +'</div><nav class="cats" aria-label="מחלקות"><div class="w"><a href="/?packs=1" class="'+(active==='packs'?'on ':'')+'pk">מארזים מוכנים</a>'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'" class="'+(k===active?'on ':'')+(k==='holidays'?'hot':'')+'">'+d.t+'</a>'}).join('')+'</div></nav></header>'
+ +'<div class="drawer" id="sg8Drawer"><nav aria-label="תפריט נייד"><img src="'+IMG+'logo-mark-dark.svg" alt="שיר מתנות" style="height:64px;margin:4px auto 6px"><p class="slg" style="text-align:center;margin:0 0 12px">מקום אחד, אלפי פריטים</p><a href="/?packs=1">'+ico('designed')+'מארזים מוכנים</a>'+ORDER.map(function(k){var d=dept(k);return '<a href="'+cat(d.id)+'">'+ico(k)+d.t+'</a>'}).join('')+'<a href="/#corp">'+ico('biz')+'מתנות לעסקים</a><a href="/contact">'+ico('phone')+'צור קשר</a><a href="'+CART+'">'+ico('cart')+'לעגלה</a></nav></div>';
  var sp=document.createElement('div');sp.innerHTML=SPRITE;document.body.insertBefore(sp.firstChild,document.body.firstChild);
  var w=$('#wrapper')||document.body.firstChild;
  w.parentNode.insertBefore(top,w);
@@ -70,8 +70,8 @@ function home(){
  var main=$('#main')||$('#bg_middle');main.insertBefore(m,main.firstChild);
  $('#tiles').innerHTML=ORDER.map(function(k){var d=dept(k);return '<a class="tile" href="'+cat(d.id)+'"><span class="c">'+ico(k)+'</span><b>'+d.t+'</b><span>'+SUBT[k]+'</span></a>'}).join('')
   +'<a class="tile" href="https://wa.me/97235700922"><span class="c">'+ico('designed')+'</span><b>להרכיב מתנה</b><span>נרכיב איתכם בוואטסאפ</span></a><a class="tile dark" href="/search/?q=_"><span class="c">'+ico('all')+'</span><b>כל המוצרים</b><span>חיפוש בכל החנות</span></a>';
- var BUD=[['0-100','עד','100','מתנה קטנה ומפנקת'],['100-200','100 עד','200','מתנה שמרשימה'],['200-300','200 עד','300','מתנה מושקעת'],['300-','מעל','300','מתנה יוקרתית']];
- var tl=$('#tiles');if(tl){var bs=document.createElement('section');bs.className='sec';bs.innerHTML='<div class="sh"><div><span class="k">קנייה לפי תקציב</span><h2>כמה תרצו להשקיע?</h2></div></div><div class="bud">'+BUD.map(function(x){return '<a href="/search/?q=_&order=down_price&budget='+x[0]+'"><small>'+x[1]+'</small><b>'+x[2]+'<i>₪</i></b><span>'+x[3]+'</span></a>'}).join('')+'</div>';var ts=tl.closest('section');ts.parentNode.insertBefore(bs,ts.nextSibling)}
+ var BUD=[['0-250','עד','250','מארז קטן ומפנק'],['250-500','250 עד','500','מארז שמרשים'],['500-800','500 עד','800','מארז מושקע'],['800-','מעל','800','מארז יוקרתי']];
+ var tl=$('#tiles');if(tl){var bs=document.createElement('section');bs.className='sec';bs.innerHTML='<div class="sh"><div><span class="k">מארזים לפי תקציב</span><h2>כמה תרצו להשקיע?</h2></div><a class="all" href="/?packs=1">לכל המארזים המוכנים</a></div><div class="bud">'+BUD.map(function(x){return '<a href="/?packs=1&budget='+x[0]+'"><small>'+x[1]+'</small><b>'+x[2]+'<i>₪</i></b><span>'+x[3]+'</span></a>'}).join('')+'</div>';var ts=tl.closest('section');ts.parentNode.insertBefore(bs,ts.nextSibling)}
  rail('rH',422528,['חנוכה'],'חנוכה');rail('rD',422536,['מעוצב בחנות','g'],'מארז מעוצב');rail('rK',422574,null,'כלי בית');rail('rB',423383,null,'תינוקות');rail('rJ',422573,null,'יודאיקה');
  var T=new Date('2026-12-04T16:15:00+02:00'),d=Math.floor((T-Date.now())/864e5),el=$('#days');
  if(el){if(d===0)el.innerHTML='היום<small>נר ראשון הערב</small>';else if(d>0)el.innerHTML=d+'<small>'+(d===1?'יום לחנוכה':'ימים לחנוכה')+'</small>';else el.innerHTML='חג<small>חנוכה שמח</small>'}
@@ -309,12 +309,103 @@ function order(){
  var cd=$('#contract_description'),cb=$('#contract_checkbox');if(cd&&cb){cd.addEventListener('click',function(e){if(e.target===cd)cb.checked=!cb.checked})}
 }
 
+/* ---------- ready-made bundles (מארזים מוכנים): /?packs=1[&budget=a-b][&c=cat] ----------
+   data: img/packs.json. "add to cart" puts every item in the store's own flying cart (find_id),
+   the gift-wrap choice rides on the first item as its "אריזת מתנה" option. */
+function packs(){
+ H.classList.add('sg8-packs');
+ var U=new URL(location.href),bg=(U.searchParams.get('budget')||'').match(/^(\d+)-(\d*)$/),fc=U.searchParams.get('c')||'הכל';
+ var PR=[['כל המחירים',0,1e9],['עד 250 ₪',0,250],['250–500 ₪',250.01,500],['500–800 ₪',500.01,800],['מעל 800 ₪',800.01,1e9]],fp=0;
+ if(bg){var lo=+bg[1],hi=bg[2]?+bg[2]:1e9;PR.forEach(function(p,i){if(Math.round(p[1])===lo&&(p[2]===hi||(hi===1e9&&p[2]===1e9)))fp=i});if(!fp)PR.push([hi===1e9?'מעל '+lo+' ₪':lo+'–'+hi+' ₪',lo+.01,hi]),fp=PR.length-1}
+ var WR=[['מארז פתוח בצלופן','על מגש או בסלסלה, עם סרט',0,'wrap-cello.jpg'],['מארז בקופסת יוקרה','קופסה מעוצבת עם סרט',30,'wrap-box.jpg']];
+ var VC={'בן':'#BFD8EE','בת':'#F2C9D3','ניטרלי':'#EFE6D6'},VN={'בן':'לבן','בת':'לבת','ניטרלי':'ניטרלי'};
+ var SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">';
+ var IC={sw:SV+'<path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',x:SV+'<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>',plus:SV+'<path d="M12 5v14M5 12h14"/></svg>',undo:SV+'<path d="M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3"/></svg>',close:SV+'<path d="M6 6l12 12M18 6L6 18"/></svg>'};
+ var main=$('#main')||$('#bg_middle');
+ head('מארזים מוכנים','מתנה שלמה, מותאמת בדיוק לך','הרכבנו מארזים מפריטים שעל המדפים שלנו, והתאמנו אותם לפי סדרה, צבע וחומר. רוצים לשנות? מחליפים פריט, מורידים או מוסיפים, והמחיר מתעדכן מיד.',[['/','דף הבית'],['','מארזים מוכנים']]);
+ var box=document.createElement('div');box.className='sg8 pk-page';
+ box.innerHTML='<div class="pk-bar"><div class="w"><div class="pk-chips" id="pkC"></div><div class="pk-chips pk-pr" id="pkP"></div></div></div><div class="w"><p class="pk-count" id="pkN">טוען מארזים…</p><div class="pk-grid" id="pkG"></div></div>'
+  +'<div class="pk-md" id="pkM" role="dialog" aria-modal="true" aria-labelledby="pkMt"><div class="pk-sh"><header><div style="flex:1"><h3 id="pkMt"></h3><p id="pkMp"></p></div><button class="pk-ic" id="pkMx" type="button" aria-label="סגירה">'+IC.close+'</button></header><div class="pk-opts" id="pkMo"></div></div></div>'
+  +'<div class="pk-toast" id="pkT" role="status"></div>';
+ var ph=$('.sg8-ph',main);main.insertBefore(box,ph?ph.nextSibling:main.firstChild);
+ /* hide the store's own home-page content under us */
+ $$('#main > *, #bg_middle > *').forEach(function(e){if(e!==box&&e!==ph&&!e.classList.contains('sg8-top'))e.style.display='none'});
+ fetch(IMG+'packs.json').then(function(r){return r.json()}).then(run).catch(function(){$('#pkN').textContent='לא הצלחנו לטעון את המארזים. נסו לרענן את הדף, או כתבו לנו בוואטסאפ.'});
+ function run(D){
+  var B=D.B,P=D.P,S=B.map(function(b){return {v:Object.keys(b.v)[0],cur:{},w:0}});
+  var im=function(id){return P[id][2]};
+  function cur(i){var s=S[i],v=B[i].v[s.v];if(!s.cur[s.v])s.cur[s.v]=v.i.map(function(x){return {id:x[0],o:x[0],alt:x[1]}});return s.cur[s.v]}
+  function orig(i){return B[i].v[S[i].v].i.reduce(function(a,x){return a+P[x[0]][1]},0)}
+  function low(i){return Math.min.apply(null,Object.keys(B[i].v).map(function(k){return B[i].v[k].i.reduce(function(a,x){return a+P[x[0]][1]},0)}))}
+  function edited(i){var v=B[i].v[S[i].v].i,c=cur(i);return c.length!==v.length||c.some(function(x,j){return x.id!==(v[j]||[])[0]})}
+  function total(i){return cur(i).reduce(function(a,x){return a+P[x.id][1]},0)}
+  function card(i){
+   var b=B[i],s=S[i],c=cur(i),n=Math.max(1,Math.min(c.length,4)),ed=edited(i),vk=Object.keys(b.v),t=total(i),ot=orig(i),w=WR[s.w];
+   var h='<article class="pk-bx" id="pk'+i+'"><div class="pk-ph n'+n+'">'+c.slice(0,4).map(function(x){return '<img loading="lazy" src="'+esc(im(x.id))+'" alt="'+esc(P[x.id][0])+'">'}).join('')+'</div><div class="pk-bd">'
+    +'<div class="pk-tg"><span class="pk-tag">'+esc(b.c)+'</span>'+(ed?'<span class="pk-tag ed">שינית את המארז</span>':'')+'</div>'
+    +'<h3>'+esc(b.t)+(vk.length>1?' · '+(s.v==='ניטרלי'?'בגוון ניטרלי':VN[s.v]):'')+'</h3><p class="pk-who">'+esc(b.w)+'</p>';
+   if(vk.length>1)h+='<div class="pk-vr" role="group" aria-label="גרסה">'+vk.map(function(k){return '<button type="button" data-a="v" data-v="'+k+'" class="'+(k===s.v?'on':'')+'" aria-pressed="'+(k===s.v)+'"><i style="background:'+VC[k]+'"></i>'+VN[k]+'</button>'}).join('')+'</div>';
+   h+='<ul class="pk-it">'+c.map(function(x,j){var p=P[x.id];return '<li class="'+(x.o?'':'nw')+'"><img loading="lazy" src="'+esc(im(x.id))+'" alt=""><a href="/items/'+x.id+'" target="_blank" rel="noopener">'+esc(p[0])+'</a><span class="pk-p">'+fmt(p[1])+' ₪</span><span class="pk-acts">'
+     +(x.alt&&x.alt.length?'<button class="pk-ic" type="button" data-a="sw" data-j="'+j+'" aria-label="להחליף את '+esc(p[0])+'" title="להחליף">'+IC.sw+'</button>':'')
+     +'<button class="pk-ic x" type="button" data-a="rm" data-j="'+j+'" aria-label="להוריד את '+esc(p[0])+'" title="להוריד">'+IC.x+'</button></span></li>'}).join('')+'</ul>'
+    +'<button class="pk-add" type="button" data-a="add">'+IC.plus+'להוסיף פריט מתאים</button>'
+    +'<p class="pk-why"><b>למה זה מתאים:</b> '+esc(b.y)+'</p>'
+    +'<fieldset class="pk-wr"><legend>איך לארוז?</legend>'+WR.map(function(x,j){return '<label><input type="radio" name="pkw'+i+'" value="'+j+'" data-a="w"'+(j===s.w?' checked':'')+'><img src="'+IMG+x[3]+'" alt="" loading="lazy"><span><b>'+x[0]+'</b><small>'+(x[2]?'+ '+x[2]+' ₪':'ללא תוספת תשלום')+'</small></span></label>'}).join('')+'</fieldset>'
+    +'<div class="pk-tot"><small>'+c.length+' פריטים'+(w[2]?' · כולל קופסה':'')+'</small><span>'+(ed&&t!==ot?'<s>'+fmt(ot+w[2])+' ₪</s>':'')+'<b>'+fmt(t+w[2])+' ₪</b></span></div>'
+    +'<div class="pk-btns"><button class="pk-btn" type="button" data-a="cart"'+(c.length?'':' disabled')+'>'+ico('cart')+'הוספת המארז לעגלה</button><button class="pk-btn s" type="button" data-a="reset" '+(ed?'':'hidden')+' aria-label="להחזיר למארז המקורי" title="להחזיר למקור">'+IC.undo+'</button></div>'
+    +'</div></article>';
+   return h}
+  function vis(i){var t=low(i);return (fc==='הכל'||B[i].c===fc)&&t>=PR[fp][1]&&t<=PR[fp][2]}
+  function render(){var ids=B.map(function(_,i){return i}).filter(vis).sort(function(a,b){return low(a)-low(b)});
+   $('#pkG').innerHTML=ids.map(card).join('')||'<p class="pk-none">אין מארזים בטווח הזה. נסו תקציב אחר או תחום אחר.</p>';
+   $('#pkN').textContent=ids.length+' מארזים'+(fc==='הכל'?'':' ב'+fc)+(fp?' · '+PR[fp][0]:'')+' · מהמחיר הנמוך לגבוה'}
+  function rr(i){var el=$('#pk'+i);if(el)el.outerHTML=card(i)}
+  function url(){var u=new URL(location.href);if(fc==='הכל')u.searchParams.delete('c');else u.searchParams.set('c',fc);if(fp){var p=PR[fp];u.searchParams.set('budget',Math.round(p[1])+'-'+(p[2]===1e9?'':p[2]))}else u.searchParams.delete('budget');history.replaceState(null,'',u.pathname+u.search)}
+  var cats=['הכל'];B.forEach(function(b){if(cats.indexOf(b.c)<0)cats.push(b.c)});if(cats.indexOf(fc)<0)fc='הכל';
+  $('#pkC').innerHTML=cats.map(function(c){return '<button type="button" class="'+(c===fc?'on':'')+'">'+esc(c)+'</button>'}).join('');
+  $('#pkP').innerHTML=PR.map(function(p,i){return '<button type="button" class="'+(i===fp?'on':'')+'">'+p[0]+'</button>'}).join('');
+  $('#pkC').onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('button',this).forEach(function(c){c.classList.toggle('on',c===b)});fc=b.textContent;url();render()};
+  $('#pkP').onclick=function(e){var b=e.target.closest('button');if(!b)return;fp=$$('button',this).indexOf(b);$$('button',this).forEach(function(c){c.classList.toggle('on',c===b)});url();render()};
+  var M=null,lastF=null;
+  function openM(i,mode,j){var c=cur(i),v=B[i].v[S[i].v],inb=c.map(function(x){return x.id}),list,base=0;
+   if(mode==='sw'){list=c[j].alt.filter(function(a){return inb.indexOf(a)<0});base=P[c[j].id][1];$('#pkMt').textContent='להחליף את: '+P[c[j].id][0];$('#pkMp').textContent='פריטים דומים מאותה מחלקה. המחיר מתעדכן לפי מה שתבחרו.'}
+   else{list=v.a.filter(function(a){return inb.indexOf(a)<0});$('#pkMt').textContent='להוסיף למארז';$('#pkMp').textContent='פריטים שמתאימים למארז הזה.'}
+   M={i:i,mode:mode,j:j};
+   $('#pkMo').innerHTML=list.length?list.map(function(a){var d=P[a][1]-base;return '<button class="pk-op" type="button" data-id="'+a+'"><img loading="lazy" src="'+esc(im(a))+'" alt=""><span>'+esc(P[a][0])+'</span><b>'+fmt(P[a][1])+' ₪'+(mode==='sw'&&d?' <em>('+(d>0?'+':'−')+fmt(Math.abs(d))+' ₪)</em>':'')+'</b></button>'}).join(''):'<p>אין כרגע פריטים נוספים להציע.</p>';
+   lastF=document.activeElement;$('#pkM').classList.add('on');$('#pkMx').focus()}
+  function closeM(){$('#pkM').classList.remove('on');M=null;if(lastF&&document.body.contains(lastF))lastF.focus()}
+  $('#pkMx').onclick=closeM;$('#pkM').onclick=function(e){if(e.target===this)closeM()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&M)closeM()});
+  $('#pkMo').onclick=function(e){var o=e.target.closest('.pk-op');if(!o||!M)return;var i=M.i,c=cur(i),id=o.dataset.id;
+   if(M.mode==='sw'){c[M.j]={id:id,o:c[M.j].o,alt:c[M.j].alt.concat([c[M.j].id]).filter(function(a){return a!==id})};toast('הפריט הוחלף. המחיר עודכן.')}
+   else{c.push({id:id,o:null,alt:[]});toast('הפריט נוסף למארז.')}
+   closeM();rr(i)};
+  $('#pkG').addEventListener('change',function(e){var t=e.target;if(t.dataset.a!=='w')return;var i=+t.closest('.pk-bx').id.slice(2);S[i].w=+t.value;rr(i)});
+  $('#pkG').onclick=function(e){var t=e.target.closest('button[data-a]');if(!t)return;var i=+t.closest('.pk-bx').id.slice(2),a=t.dataset.a,c=cur(i);
+   if(a==='v'){S[i].v=t.dataset.v;rr(i)}
+   else if(a==='sw')openM(i,'sw',+t.dataset.j);
+   else if(a==='add')openM(i,'add');
+   else if(a==='rm'){var nm=P[c[+t.dataset.j].id][0];c.splice(+t.dataset.j,1);rr(i);toast('הורדנו את "'+nm+'"')}
+   else if(a==='reset'){delete S[i].cur[S[i].v];rr(i);toast('המארז חזר למקור.')}
+   else if(a==='cart')toCart(i)};
+  function toCart(i){var c=cur(i),w=WR[S[i].w];
+   if(typeof window.find_id!=='function'||!c.length){toast('משהו לא עבד. כתבו לנו בוואטסאפ ונשמח להזמין בשבילכם.');return}
+   c.forEach(function(x,j){var key='item_id_'+x.id+(j===0?'=>אריזת מתנה‖'+w[0]:''),row=$$('div#main_cart table tr').filter(function(r){return r.getAttribute('data-id')===key})[0],q=row?(+($('.quantity',row)||{}).textContent||0)+1:1;
+    window.find_id(key,P[x.id][0],String(P[x.id][1]),im(x.id),q,1,j===0?'<div>אריזת מתנה: '+w[0]+'</div>':'')});
+   var t=$('#pkT');t.innerHTML='<b>"'+esc(B[i].t)+'" נוסף לעגלה</b><span>'+c.length+' פריטים, '+w[0]+'</span><a href="'+CART+'" class="pk-go">לקופה</a>';t.classList.add('on','big');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on','big')},6000);
+   var go=$('.pk-go',t);go.onclick=function(e){var k=$('.special_cart div.checkout a');if(k&&typeof window.submit_checkout==='function'){e.preventDefault();window.submit_checkout();k.click()}};
+   setTimeout(cartCount,300)}
+  var tt;function toast(m){var t=$('#pkT');t.textContent=m;t.classList.remove('big');t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2800)}
+  render();
+ }
+}
+
 function go(){
  var b=document.body.className,active=null,isCat=/layout_category|search_results/.test(b),isItem=/layout_item\b/.test(b),isOrder=/layout_order/.test(b);
  if(isCat)active=category();
  else if(isItem)active=item();
  header(active);footer();newsletter();
- if(/layout_homepage/.test(b))home();
+ if(/layout_homepage/.test(b)){if(/[?&]packs=/.test(location.search))packs();else home()}
  else if(isOrder)order();
  else if(!isCat&&!isItem){
   if(/layout_contact/.test(b))contact();else if(/layout_page/.test(b))page();
