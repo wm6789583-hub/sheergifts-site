@@ -329,7 +329,7 @@ function packs(){
   +'<div class="pk-toast" id="pkT" role="status"></div>';
  var ph=$('.sg8-ph',main);main.insertBefore(box,ph?ph.nextSibling:main.firstChild);
  /* hide the store's own home-page content under us */
- $$('#main > *, #bg_middle > *').forEach(function(e){if(e!==box&&e!==ph&&!e.classList.contains('sg8-top'))e.style.display='none'});
+ [].forEach.call(main.children,function(e){if(e!==box&&e!==ph&&!e.contains(box))e.style.display='none'});
  fetch(IMG+'packs.json').then(function(r){return r.json()}).then(run).catch(function(){$('#pkN').textContent='לא הצלחנו לטעון את המארזים. נסו לרענן את הדף, או כתבו לנו בוואטסאפ.'});
  function run(D){
   var B=D.B,P=D.P,S=B.map(function(b){return {v:Object.keys(b.v)[0],cur:{},w:0}});
@@ -356,16 +356,18 @@ function packs(){
     +'</div></article>';
    return h}
   function vis(i){var t=low(i);return (fc==='הכל'||B[i].c===fc)&&t>=PR[fp][1]&&t<=PR[fp][2]}
+  var lim=24;
   function render(){var ids=B.map(function(_,i){return i}).filter(vis).sort(function(a,b){return low(a)-low(b)});
-   $('#pkG').innerHTML=ids.map(card).join('')||'<p class="pk-none">אין מארזים בטווח הזה. נסו תקציב אחר או תחום אחר.</p>';
+   $('#pkG').innerHTML=ids.slice(0,lim).map(card).join('')||'<p class="pk-none">אין מארזים בטווח הזה. נסו תקציב אחר או תחום אחר.</p>';
+   var mo=$('#pkMore');if(mo)mo.remove();if(ids.length>lim){mo=document.createElement('button');mo.type='button';mo.id='pkMore';mo.className='pk-more';mo.textContent='עוד '+(ids.length-lim)+' מארזים';mo.onclick=function(){lim+=24;render()};$('#pkG').parentNode.appendChild(mo)}
    $('#pkN').textContent=ids.length+' מארזים'+(fc==='הכל'?'':' ב'+fc)+(fp?' · '+PR[fp][0]:'')+' · מהמחיר הנמוך לגבוה'}
   function rr(i){var el=$('#pk'+i);if(el)el.outerHTML=card(i)}
   function url(){var u=new URL(location.href);if(fc==='הכל')u.searchParams.delete('c');else u.searchParams.set('c',fc);if(fp){var p=PR[fp];u.searchParams.set('budget',Math.round(p[1])+'-'+(p[2]===1e9?'':p[2]))}else u.searchParams.delete('budget');history.replaceState(null,'',u.pathname+u.search)}
   var cats=['הכל'];B.forEach(function(b){if(cats.indexOf(b.c)<0)cats.push(b.c)});if(cats.indexOf(fc)<0)fc='הכל';
   $('#pkC').innerHTML=cats.map(function(c){return '<button type="button" class="'+(c===fc?'on':'')+'">'+esc(c)+'</button>'}).join('');
   $('#pkP').innerHTML=PR.map(function(p,i){return '<button type="button" class="'+(i===fp?'on':'')+'">'+p[0]+'</button>'}).join('');
-  $('#pkC').onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('button',this).forEach(function(c){c.classList.toggle('on',c===b)});fc=b.textContent;url();render()};
-  $('#pkP').onclick=function(e){var b=e.target.closest('button');if(!b)return;fp=$$('button',this).indexOf(b);$$('button',this).forEach(function(c){c.classList.toggle('on',c===b)});url();render()};
+  $('#pkC').onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('button',this).forEach(function(c){c.classList.toggle('on',c===b)});fc=b.textContent;lim=24;url();render()};
+  $('#pkP').onclick=function(e){var b=e.target.closest('button');if(!b)return;fp=$$('button',this).indexOf(b);$$('button',this).forEach(function(c){c.classList.toggle('on',c===b)});lim=24;url();render()};
   var M=null,lastF=null;
   function openM(i,mode,j){var c=cur(i),v=B[i].v[S[i].v],inb=c.map(function(x){return x.id}),list,base=0;
    if(mode==='sw'){list=c[j].alt.filter(function(a){return inb.indexOf(a)<0});base=P[c[j].id][1];$('#pkMt').textContent='להחליף את: '+P[c[j].id][0];$('#pkMp').textContent='פריטים דומים מאותה מחלקה. המחיר מתעדכן לפי מה שתבחרו.'}

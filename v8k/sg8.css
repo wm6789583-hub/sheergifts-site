@@ -976,3 +976,4 @@ html.sg8-zoom-on,html.sg8-zoom-on body{overflow:hidden!important}
 .sg8:not(#_) .pk-toast .pk-go{background:var(--gold2);color:var(--navy);font-weight:800;border-radius:10px;padding:6px 16px;text-decoration:none}
 @media (min-width:821px){.sg8:not(#_) .pk-md{align-items:center}.sg8:not(#_) .pk-sh{border-radius:22px}}
 @media (max-width:820px){.sg8:not(#_) .pk-grid{grid-template-columns:1fr}.sg8:not(#_) .pk-wr{grid-template-columns:1fr}.sg8:not(#_) .pk-bd{padding:14px 16px 18px}}
+.sg8:not(#_) .pk-more{display:block;margin:0 auto 50px;font:inherit;font-weight:800;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 32px;cursor:pointer}
