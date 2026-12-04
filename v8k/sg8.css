@@ -977,3 +977,14 @@ html.sg8-zoom-on,html.sg8-zoom-on body{overflow:hidden!important}
 @media (min-width:821px){.sg8:not(#_) .pk-md{align-items:center}.sg8:not(#_) .pk-sh{border-radius:22px}}
 @media (max-width:820px){.sg8:not(#_) .pk-grid{grid-template-columns:1fr}.sg8:not(#_) .pk-wr{grid-template-columns:1fr}.sg8:not(#_) .pk-bd{padding:14px 16px 18px}}
 .sg8:not(#_) .pk-more{display:block;margin:0 auto 50px;font:inherit;font-weight:800;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 32px;cursor:pointer}
+
+/* ===== מצב שבת ===== */
+html.sg8-shb,html.sg8-shb body{overflow:hidden!important}
+html body #sg8Shb{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(circle at 50% 35%,#3A3436 0,#231F20 70%);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Heebo,Arial,sans-serif;direction:rtl;text-align:center}
+html body #sg8Shb .shb{max-width:460px;display:flex;flex-direction:column;align-items:center;gap:14px}
+html body #sg8Shb img{height:110px;width:auto;margin-bottom:6px}
+html body #sg8Shb .cn{width:56px;height:56px;color:#B5924E}
+html body #sg8Shb h2{margin:0;font-size:clamp(40px,9vw,60px);font-weight:800;color:#D8BD86;line-height:1.1}
+html body #sg8Shb p{margin:0;font-size:20px;line-height:1.7;color:rgb(255 255 255 / .9)}
+html body #sg8Shb small{margin-top:18px;font-size:15px;color:rgb(255 255 255 / .55)}
+html body #sg8ShbBar .shbar{margin:0;background:#B5924E;color:#231F20;font:600 16px/1.5 Heebo,Arial,sans-serif;text-align:center;padding:9px 16px;direction:rtl}
