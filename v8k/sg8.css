@@ -988,3 +988,7 @@ html body #sg8Shb h2{margin:0;font-size:clamp(40px,9vw,60px);font-weight:800;col
 html body #sg8Shb p{margin:0;font-size:20px;line-height:1.7;color:rgb(255 255 255 / .9)}
 html body #sg8Shb small{margin-top:18px;font-size:15px;color:rgb(255 255 255 / .55)}
 html body #sg8ShbBar .shbar{margin:0;background:#B5924E;color:#231F20;font:600 16px/1.5 Heebo,Arial,sans-serif;text-align:center;padding:9px 16px;direction:rtl}
+html body #sg8Shb .gr{font-size:24px;font-weight:700;color:#D8BD86;letter-spacing:.5px}
+html body #sg8Shb h2{font-size:clamp(46px,12vw,84px);color:#fff;font-weight:900}
+html body #sg8Shb p{font-size:clamp(20px,4.5vw,26px)}
+html body #sg8Shb p b{color:#D8BD86;font-weight:800}

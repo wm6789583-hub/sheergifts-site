@@ -419,7 +419,7 @@ function shabbat(){
   if(cur){
    var txt=wd(cur[1])==='Sat'?'במוצאי שבת':'במוצאי החג';
    if(!ov){ov=document.createElement('div');ov.id='sg8Shb';ov.className='sg8';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','sg8ShbH');document.body.appendChild(ov)}
-   ov.innerHTML='<div class="shb"><img src="'+IMG+'logo-mark-light.svg" alt="שיר מתנות"><svg class="cn" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 58V30h8v28M34 58V30h8v28" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M26 22c-3-4 0-8 0-12 3 3 5 7 0 12ZM38 22c-3-4 0-8 0-12 3 3 5 7 0 12Z" fill="currentColor"/><path d="M14 58h36" stroke="currentColor" stroke-width="2.5"/></svg><h2 id="sg8ShbH">'+(txt==='במוצאי שבת'?'שבת שלום':'חג שמח')+'</h2><p>האתר סגור בשבת ובחג.<br>נחזור לפעול '+txt+' בשעה '+hm(cur[1])+'.</p><small>שיר מתנות · מרדכי אנילביץ 8, בני ברק</small></div>';
+   ov.innerHTML='<div class="shb"><img src="'+IMG+'logo-mark-light.svg" alt="שיר מתנות"><svg class="cn" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 58V30h8v28M34 58V30h8v28" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M26 22c-3-4 0-8 0-12 3 3 5 7 0 12ZM38 22c-3-4 0-8 0-12 3 3 5 7 0 12Z" fill="currentColor"/><path d="M14 58h36" stroke="currentColor" stroke-width="2.5"/></svg><span class="gr">'+(txt==='במוצאי שבת'?'שבת שלום':'חג שמח')+'</span><h2 id="sg8ShbH">האתר סגור<br>'+(txt==='במוצאי שבת'?'בשבת':'בחג')+'</h2><p>נחזור לפעול '+txt+'<br>בשעה <b>'+hm(cur[1])+'</b></p><small>שיר מתנות · מרדכי אנילביץ 8, בני ברק</small></div>';
    H.classList.add('sg8-shb');if(bar)bar.remove();
   }else{
    if(ov){ov.remove();H.classList.remove('sg8-shb')}
