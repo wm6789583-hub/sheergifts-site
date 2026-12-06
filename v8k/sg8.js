@@ -435,6 +435,35 @@ var CAMP=[
  {f:'2027-10-24',t:'2027-11-30',k:'חורף בבית',h:'חורף.',em:'חם בבית.',p:'שמיכות, מפיצי ריח ומפות לשולחן שישי ארוך. מתנה שנשארת בבית כל העונה.',btn:'למתנות החורף',id:422551,rt:'מתנות לחורף'}];
 var EVER={k:'מתנות מעוצבות',h:'שמחה בדרך?',em:'המתנה עלינו.',p:'מארזים שמעוצבים אצלנו בחנות, לאירוסין, לחתונה, לבר מצווה ולהולדת בן או בת.',btn:'למתנות המעוצבות',id:422536,rt:'מארזים מעוצבים'};
 function heYear(y){return ['','תשפ״ז','תשפ״ח','תשפ״ט','תש״צ','תשצ״א'][y-2025]||''}
+var MO={snow:'M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20M24 10l-4-4M24 10l4-4M24 38l-4 4M24 38l4 4M10 12l-5 1M10 12l-1-5M38 36l5-1M38 36l1 5',
+ leaf:'M24 44V18M24 32c-9 0-15-6-15-17 9 0 15 6 15 17zM24 24c7 0 13-6 13-15-8 0-13 6-13 15z',
+ bow:'M8 20h32v22H8zM5 14h38v6H5zM24 14v28M24 14c-4-8-13-9-13-3s9 3 13 3zM24 14c4-8 13-9 13-3s-9 3-13 3z',
+ mask:'M5 16c7-5 31-5 38 0 0 12-7 20-19 20S5 28 5 16zM13 22c2-3 7-3 9 0M26 22c2-3 7-3 9 0M19 30c3 2 7 2 10 0M43 16l3-8',
+ cup:'M13 6h22c0 11-5 17-11 17S13 17 13 6zM24 23v13M16 42h16M18 36h12M13 11h22',
+ wheat:'M24 44V6M24 14c-5-1-7-6-7-6s5 0 7 4M24 14c5-1 7-6 7-6s-5 0-7 4M24 22c-5-1-7-6-7-6s5 0 7 4M24 22c5-1 7-6 7-6s-5 0-7 4M24 30c-5-1-7-6-7-6s5 0 7 4M24 30c5-1 7-6 7-6s-5 0-7 4',
+ heart:'M24 41S7 31 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 13-17 23-17 23z',
+ pom:'M24 14c-10 0-17 8-17 16s7 14 17 14 17-6 17-14-7-16-17-16zM18 14l2-7 4 4 4-4 2 7M17 30c0-4 3-7 7-7',
+ palm:'M24 45V5M24 12c-6 4-8 10-8 17M24 12c6 4 8 10 8 17M24 21c-4 4-5 8-5 13M24 21c4 4 5 8 5 13',
+ candle:'M20 20h8v24h-8zM24 6c3 4 3 8 0 10-3-2-3-6 0-10zM14 44h20'};
+var TH={han:{l:'night',im:'dh-holidays',bg:'#12182B',fg:'#fff',ac:'#E8C77E',bt:'#E8C77E',bf:'#12182B',mo:'candle'},
+ winter:{l:'photo',im:'13',bg:'#1C2836',fg:'#fff',ac:'#B9D0E6',bt:'#fff',bf:'#1C2836',mo:'snow'},
+ tu:{l:'light',im:'dh-kitchen',bg:'#EEF0E1',fg:'#27311A',ac:'#5E7A2E',bt:'#27311A',bf:'#fff',mo:'leaf'},
+ designed:{l:'photo',im:'25',bg:'#231F20',fg:'#fff',ac:'#D8BD86',bt:'#D8BD86',bf:'#231F20',mo:'bow'},
+ purim:{l:'fest',im:'dh-catering',bg:'#5B1B2E',fg:'#fff',ac:'#F0C36A',bt:'#F0C36A',bf:'#5B1B2E',mo:'mask'},
+ pesach:{l:'photo',im:'05',bg:'#46141F',fg:'#fff',ac:'#E7C98B',bt:'#fff',bf:'#46141F',mo:'cup'},
+ shavuot:{l:'light',im:'21',bg:'#F7F4EA',fg:'#2B2A22',ac:'#9C7B3C',bt:'#2B2A22',bf:'#fff',mo:'wheat'},
+ baby:{l:'light',im:'37',bg:'#F6E8E3',fg:'#3B2A2A',ac:'#B4705F',bt:'#3B2A2A',bf:'#fff',mo:'heart'},
+ rh:{l:'fest',im:'14',bg:'#681A22',fg:'#fff',ac:'#E9C27A',bt:'#E9C27A',bf:'#681A22',mo:'pom'},
+ sukkot:{l:'fest',im:'03',bg:'#26342A',fg:'#fff',ac:'#D9C27A',bt:'#D9C27A',bf:'#26342A',mo:'palm'}};
+var IDTH={422528:'han',422551:'winter',422527:'tu',422536:'designed',423376:'purim',422526:'pesach',422525:'shavuot',423383:'baby',422529:'rh',422547:'sukkot'};
+function moSvg(k,w){return '<svg viewBox="0 0 48 48" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+MO[k]+'"/></svg>'}
+function menorah(n,ac){var X=[280,250,220,190,110,80,50,20],o='<svg viewBox="0 0 300 160" aria-hidden="true">';
+ o+='<path d="M14 118h272M150 118v26M118 146h64" stroke="'+ac+'" stroke-width="5" stroke-linecap="round"/>';
+ X.forEach(function(x,i){o+='<rect x="'+(x-6)+'" y="66" width="12" height="50" rx="2" fill="'+ac+'" opacity="'+(i<n?1:.35)+'"/>';
+  if(i<n)o+='<circle cx="'+x+'" cy="52" r="15" fill="#FFC85A" opacity=".22"/><path d="M'+x+' 40c7 8 7 15 0 18-7-3-7-10 0-18z" fill="#FFD27A"/>'});
+ o+='<rect x="144" y="40" width="12" height="76" rx="2" fill="'+ac+'"/>';
+ if(n)o+='<circle cx="150" cy="26" r="15" fill="#FFC85A" opacity=".22"/><path d="M150 14c7 8 7 15 0 18-7-3-7-10 0-18z" fill="#FFD27A"/>';
+ return o+'</svg>'}
 function camp(){
  var box=$('.sg8 .camp');if(!box)return;
  var q=(location.search.match(/[?&]banner=(\d{4}-\d\d-\d\d)/)||[])[1],
@@ -447,19 +476,26 @@ function camp(){
  for(i=0;i<PROMO.length;i++)if(key>=PROMO[i].f&&key<=PROMO[i].t){c=PROMO[i];break}
  if(!c)for(i=0;i<HAN.length;i++){var s=HAN[i],x=dd(s,key);
   if(x>=0&&x<=8){var t=HTXT[x],yr=heYear(+s.slice(0,4));
-   c={k:'חנוכה '+yr,h:t[0],em:t[1],p:t[2],btn:t[4]?'למארזים המוכנים':(t[3]?'למתנות חג הבנות':'לכל מתנות חנוכה'),id:t[3]||422528,href:t[4]?'/?packs=1':0,lbl:'חנוכה '+yr,rt:'מתנות לחנוכה',rid:422528,rk:'בחג',
+   c={k:'חנוכה '+yr,h:t[0],em:t[1],p:t[2],btn:t[4]?'למארזים המוכנים':(t[3]?'למתנות חג הבנות':'לכל מתנות חנוכה'),id:t[3]||422528,href:t[4]?'/?packs=1':0,lbl:'חנוכה '+yr,rt:'מתנות לחנוכה',rid:422528,rk:'בחג',th:'han',han:x<8?x+1:8,
     num:x<8?String(x+1):'8',sm:x<8?'נר '+ORD[x]+' הערב':'היום האחרון של החג',bl:x<6?'עוד '+(7-x)+' ערבים של חג':x===6?'עוד ערב אחד של חג':(x===7?'הערב האחרון של החג':'חנוכה שמח'),br:String(+s.slice(0,4)+3761)};break}
-  if(x<0&&x>=-23){c={k:'חנוכה '+heYear(+s.slice(0,4)),h:'חנוכה.',em:'באור מלא.',p:HTXT[0][2],btn:'לכל מתנות חנוכה',id:422528,cd:s,w:'לחנוכה',hp:'חנוכה שמח',bl:'נר ראשון'};break}}
+  if(x<0&&x>=-23){c={k:'חנוכה '+heYear(+s.slice(0,4)),h:'חנוכה.',em:'באור מלא.',p:HTXT[0][2],btn:'לכל מתנות חנוכה',id:422528,cd:s,w:'לחנוכה',hp:'חנוכה שמח',bl:'נר ראשון',th:'han'};break}}
  if(!c)for(i=0;i<CAMP.length;i++)if(key>=CAMP[i].f&&key<=CAMP[i].t){c=CAMP[i];break}
  c=c||EVER;
  if(!c.num){if(c.cd){var d=dd(key,c.cd);c.num=d>1?String(d):(d===1?'מחר':'היום');c.sm=d>1?'ימים '+c.w:(d===1?c.w.slice(1):c.hp);c.bl=c.bl+' · '+when(c.cd);c.lbl=c.lbl||c.k}
   else{c.num='172';c.sm='מארזים מוכנים לבחירה';c.bl='מארז לכל תקציב';c.lbl=c.lbl||'מארזים מוכנים'}}
  if(!c.rt&&c.w)c.rt='מתנות '+(c.w==='לליל הסדר'?'לפסח':c.w);var href=c.href||'/'+c.id;box.setAttribute('href',href);
- var A=$('.a',box),B=$('.b',box);
+ var A=$('.a',box),B=$('.b',box),T=TH[c.th||IDTH[c.id]]||TH.designed;
+ box.setAttribute('data-l',T.l);
+ ['bg','fg','ac','bt','bf'].forEach(function(k){box.style.setProperty('--c'+k,T[k])});
+ box.style.setProperty('--cim','url('+IMG+T.im+'.webp)');
  $('small',A).textContent=c.k;$('h1',A).innerHTML=esc(c.h)+'<em>'+esc(c.em)+'</em>';$('p',A).textContent=c.p;
  $('.wbtn',A).firstChild.nodeValue=c.btn+' ';
- $('.lbl span',B).textContent=c.lbl||c.k;$('.num',B).innerHTML=esc(c.num)+'<small>'+esc(c.sm)+'</small>';
- $('.bar',B).innerHTML='<b>'+esc(c.bl||'')+'</b><span>'+esc(c.br||'')+'</span>';
+ var mo=$('.mo',A);if(!mo){mo=document.createElement('span');mo.className='mo';A.appendChild(mo)}mo.innerHTML=moSvg(T.mo,220);
+ var chip='<div class="chip"><b>'+esc(c.num)+'</b><span>'+esc(c.sm)+'</span>'+(c.bl?'<em>'+esc(c.bl)+'</em>':'')+'</div>';
+ if(T.l==='night')B.innerHTML='<div class="lbl">'+moSvg('candle',30)+'<span>'+esc(c.lbl||c.k)+'</span></div><div class="mn">'+menorah(c.han||0,T.ac)+'</div>'+chip;
+ else if(T.l==='photo')B.innerHTML='<div class="ph"></div>'+chip;
+ else if(T.l==='light')B.innerHTML='<div class="arch"></div>'+chip;
+ else B.innerHTML='<div class="circ"></div><div class="ic2">'+moSvg(T.mo,40)+'</div>'+chip;
  var rid=c.rid||c.id,rs=$('#rH')&&$('#rH').closest('section');
  if(rs){var h2=$('h2',rs),ic=$('.ic',h2);h2.innerHTML=(ic?ic.outerHTML:'')+esc(c.rt||c.btn.replace(/^ל/,''));$('.k',rs).textContent=c.rk||(c.cd?'לפני החג':'עכשיו בחנות');$('.all',rs).setAttribute('href','/'+rid)}
  rail('rH',rid,[c.rt?c.rt.replace(/^מתנות ל/,''):c.h.replace(/[.?]$/,'')],c.k);

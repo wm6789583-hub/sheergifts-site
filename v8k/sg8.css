@@ -992,3 +992,52 @@ html body #sg8Shb .gr{font-size:24px;font-weight:700;color:#D8BD86;letter-spacin
 html body #sg8Shb h2{font-size:clamp(46px,12vw,84px);color:#fff;font-weight:900}
 html body #sg8Shb p{font-size:clamp(20px,4.5vw,26px)}
 html body #sg8Shb p b{color:#D8BD86;font-weight:800}
+
+/* ---- home campaign themes (camp()) ---- */
+.sg8:not(#_) .camp[data-l]{background:var(--cbg);color:var(--cfg);position:relative}
+.sg8:not(#_) .camp[data-l] .a{position:relative;overflow:hidden;z-index:1}
+.sg8:not(#_) .camp[data-l] .a>*{position:relative;z-index:1}
+.sg8:not(#_) .camp[data-l] .a small{color:var(--cac);letter-spacing:.06em}
+.sg8:not(#_) .camp[data-l] h1 em{color:var(--cac)}
+.sg8:not(#_) .camp[data-l] .a p{color:var(--cfg);opacity:.82}
+.sg8:not(#_) .camp[data-l] .wbtn{background:var(--cbt);color:var(--cbf)}
+.sg8:not(#_) .camp[data-l] .a .mo{position:absolute;z-index:0;left:-30px;bottom:-40px;color:var(--cac);opacity:.13;pointer-events:none}
+.sg8:not(#_) .camp[data-l] .b{background:var(--cbg);padding:0;display:block;position:relative;min-height:300px;color:var(--cfg)}
+.sg8:not(#_) .camp[data-l] .b:before{display:none}
+.sg8:not(#_) .camp[data-l] .chip{position:absolute;z-index:2;background:var(--cbg);color:var(--cfg);border-radius:16px;padding:14px 20px;text-align:center;box-shadow:0 14px 30px -14px rgb(0 0 0 / .5);min-width:150px}
+.sg8:not(#_) .camp[data-l] .chip b{display:block;font-size:64px;font-weight:900;line-height:1;color:var(--cac);letter-spacing:-.03em}
+.sg8:not(#_) .camp[data-l] .chip span{display:block;font-size:17px;font-weight:800;margin-top:4px}
+.sg8:not(#_) .camp[data-l] .chip em{display:block;font-style:normal;font-size:14px;opacity:.75;margin-top:6px;padding-top:6px;border-top:1px solid currentColor}
+/* night: hanukkah menorah */
+.sg8:not(#_) .camp[data-l=night] .b{background:radial-gradient(ellipse at 50% 30%,#2A3354 0%,var(--cbg) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:26px 22px}
+.sg8:not(#_) .camp[data-l=night] .b:after{content:"";position:absolute;inset:0;background:var(--cim) center/cover;opacity:.14;mix-blend-mode:luminosity;display:block}
+.sg8:not(#_) .camp[data-l=night] .lbl{position:relative;z-index:1;display:flex;align-items:center;gap:8px;color:var(--cac);font-weight:800;font-size:15px;letter-spacing:.06em;border:0;padding:0}
+.sg8:not(#_) .camp[data-l=night] .mn{position:relative;z-index:1;width:min(100%,360px)}
+.sg8:not(#_) .camp[data-l=night] .mn svg{width:100%;height:auto;display:block}
+.sg8:not(#_) .camp[data-l=night] .chip{position:relative;background:transparent;box-shadow:none;padding:0}
+/* photo: full picture + floating chip */
+.sg8:not(#_) .camp[data-l=photo] .ph{position:absolute;inset:0;background:var(--cim) center/cover}
+.sg8:not(#_) .camp[data-l=photo] .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--cbg) 0%,transparent 35%)}
+.sg8:not(#_) .camp[data-l=photo] .chip{left:22px;bottom:22px}
+/* light: arch photo on a soft background */
+.sg8:not(#_) .camp[data-l=light]{box-shadow:0 18px 40px -26px rgb(0 0 0 / .35);border:1px solid rgb(0 0 0 / .06)}
+.sg8:not(#_) .camp[data-l=light] .arch{position:absolute;top:26px;bottom:0;left:12%;right:12%;border-radius:999px 999px 0 0;background:var(--cim) center/cover;border:6px solid #fff;border-bottom:0}
+.sg8:not(#_) .camp[data-l=light] .chip{left:18px;top:40px;background:var(--cfg);color:#fff;border-radius:50%;width:150px;height:150px;min-width:0;padding:0;display:flex;flex-direction:column;justify-content:center}
+.sg8:not(#_) .camp[data-l=light] .chip b{font-size:50px;color:#fff}
+.sg8:not(#_) .camp[data-l=light] .chip span{font-size:14px;padding:0 10px}
+.sg8:not(#_) .camp[data-l=light] .chip em{font-size:11px;border:0;margin:2px 0 0;padding:0 12px}
+/* festive: pattern + round photo */
+.sg8:not(#_) .camp[data-l=fest] .b{background:radial-gradient(circle at 50% 45%,rgb(255 255 255 / .1) 0,transparent 60%),var(--cbg);border-right:1px solid rgb(255 255 255 / .12)}
+.sg8:not(#_) .camp[data-l=fest] .circ{position:absolute;width:min(78%,300px);aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-58%);border-radius:50%;background:var(--cim) center/cover;box-shadow:0 0 0 8px var(--cbg),0 0 0 10px var(--cac)}
+.sg8:not(#_) .camp[data-l=fest] .ic2{position:absolute;top:18px;right:20px;color:var(--cac)}
+.sg8:not(#_) .camp[data-l=fest] .chip{left:50%;bottom:18px;transform:translateX(-50%);background:var(--cac);color:var(--cbg);display:flex;align-items:center;gap:10px;padding:10px 18px;white-space:nowrap}
+.sg8:not(#_) .camp[data-l=fest] .chip b{font-size:36px;color:var(--cbg)}
+.sg8:not(#_) .camp[data-l=fest] .chip em{border:0;margin:0;padding:0 0 0 0;border-right:1px solid currentColor;padding-right:10px}
+@media(max-width:900px){
+ .sg8:not(#_) .camp[data-l] .b{min-height:300px}
+ .sg8:not(#_) .camp[data-l=night] .b{min-height:0}
+ .sg8:not(#_) .camp[data-l] .a .mo svg{width:150px;height:150px}
+ .sg8:not(#_) .camp[data-l=fest] .circ{width:210px}
+ .sg8:not(#_) .camp[data-l=fest] .chip{font-size:14px}
+ .sg8:not(#_) .camp[data-l=fest] .chip em{display:none}
+}
