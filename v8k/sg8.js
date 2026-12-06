@@ -449,7 +449,7 @@ var TH={han:{l:'night',im:'dh-holidays',bg:'#12182B',fg:'#fff',ac:'#E8C77E',bt:'
  winter:{l:'photo',im:'13',bg:'#1C2836',fg:'#fff',ac:'#B9D0E6',bt:'#fff',bf:'#1C2836',mo:'snow'},
  tu:{l:'light',im:'dh-kitchen',bg:'#EEF0E1',fg:'#27311A',ac:'#5E7A2E',bt:'#27311A',bf:'#fff',mo:'leaf'},
  designed:{l:'photo',im:'25',bg:'#231F20',fg:'#fff',ac:'#D8BD86',bt:'#D8BD86',bf:'#231F20',mo:'bow'},
- purim:{l:'fest',im:'dh-catering',bg:'#5B1B2E',fg:'#fff',ac:'#F0C36A',bt:'#F0C36A',bf:'#5B1B2E',mo:'mask'},
+ purim:{l:'fest',im:'dh-catering',bg:'#3A2150',fg:'#fff',ac:'#F0C36A',bt:'#F0C36A',bf:'#3A2150',mo:'mask'},
  pesach:{l:'photo',im:'05',bg:'#46141F',fg:'#fff',ac:'#E7C98B',bt:'#fff',bf:'#46141F',mo:'cup'},
  shavuot:{l:'light',im:'21',bg:'#F7F4EA',fg:'#2B2A22',ac:'#9C7B3C',bt:'#2B2A22',bf:'#fff',mo:'wheat'},
  baby:{l:'light',im:'37',bg:'#F6E8E3',fg:'#3B2A2A',ac:'#B4705F',bt:'#3B2A2A',bf:'#fff',mo:'heart'},
