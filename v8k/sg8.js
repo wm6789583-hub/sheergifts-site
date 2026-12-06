@@ -448,13 +448,13 @@ function camp(){
  if(!c)for(i=0;i<HAN.length;i++){var s=HAN[i],x=dd(s,key);
   if(x>=0&&x<=8){var t=HTXT[x],yr=heYear(+s.slice(0,4));
    c={k:'חנוכה '+yr,h:t[0],em:t[1],p:t[2],btn:t[4]?'למארזים המוכנים':(t[3]?'למתנות חג הבנות':'לכל מתנות חנוכה'),id:t[3]||422528,href:t[4]?'/?packs=1':0,lbl:'חנוכה '+yr,rt:'מתנות לחנוכה',rid:422528,rk:'בחג',
-    num:x<8?String(x+1):'8',sm:x<8?'נר '+ORD[x]+' הערב':'היום האחרון של החג',bl:x<7?'עוד '+(7-x)+' ערבים של חג':(x===7?'הערב האחרון של החג':'חנוכה שמח'),br:yr};break}
+    num:x<8?String(x+1):'8',sm:x<8?'נר '+ORD[x]+' הערב':'היום האחרון של החג',bl:x<6?'עוד '+(7-x)+' ערבים של חג':x===6?'עוד ערב אחד של חג':(x===7?'הערב האחרון של החג':'חנוכה שמח'),br:String(+s.slice(0,4)+3761)};break}
   if(x<0&&x>=-23){c={k:'חנוכה '+heYear(+s.slice(0,4)),h:'חנוכה.',em:'באור מלא.',p:HTXT[0][2],btn:'לכל מתנות חנוכה',id:422528,cd:s,w:'לחנוכה',hp:'חנוכה שמח',bl:'נר ראשון'};break}}
  if(!c)for(i=0;i<CAMP.length;i++)if(key>=CAMP[i].f&&key<=CAMP[i].t){c=CAMP[i];break}
  c=c||EVER;
- if(!c.num){if(c.cd){var d=dd(key,c.cd);c.num=d>1?String(d):(d===1?'מחר':'היום');c.sm=d>1?'ימים '+c.w:(d===1?'ערב החג':c.hp);c.bl=c.bl+' · '+when(c.cd);c.lbl=c.lbl||c.k}
+ if(!c.num){if(c.cd){var d=dd(key,c.cd);c.num=d>1?String(d):(d===1?'מחר':'היום');c.sm=d>1?'ימים '+c.w:(d===1?c.w.slice(1):c.hp);c.bl=c.bl+' · '+when(c.cd);c.lbl=c.lbl||c.k}
   else{c.num='172';c.sm='מארזים מוכנים לבחירה';c.bl='מארז לכל תקציב';c.lbl=c.lbl||'מארזים מוכנים'}}
- var href=c.href||'/'+c.id;box.setAttribute('href',href);
+ if(!c.rt&&c.w)c.rt='מתנות '+(c.w==='לליל הסדר'?'לפסח':c.w);var href=c.href||'/'+c.id;box.setAttribute('href',href);
  var A=$('.a',box),B=$('.b',box);
  $('small',A).textContent=c.k;$('h1',A).innerHTML=esc(c.h)+'<em>'+esc(c.em)+'</em>';$('p',A).textContent=c.p;
  $('.wbtn',A).firstChild.nodeValue=c.btn+' ';
