@@ -309,6 +309,22 @@ function order(){
  var cd=$('#contract_description'),cb=$('#contract_checkbox');if(cd&&cb){cd.addEventListener('click',function(e){if(e.target===cd)cb.checked=!cb.checked})}
 }
 
+/* ---------- cart links: the store keeps the cart in the browser and only sees it when the
+   flying-cart form is sent. A plain link to /orders/.../new shows an empty or old cart. ---------- */
+var sgSub=0;
+function goCart(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+ var h=a.getAttribute('href')||'';if(!/\/orders\/sheergifts\/new(?:[#?]|$)/.test(h)||/cart_content/.test(h))return;
+ var n=+((($('.total_all_items')||{}).textContent)||0),k=$('.special_cart div.checkout a');
+ if(!n||!k||typeof window.submit_checkout!=='function')return;
+ e.preventDefault();e.stopPropagation();if(!sgSub){sgSub=1;window.submit_checkout()}k.click()}
+
+/* which items are still on the site, from the store's own sitemap (kept for the visit) */
+function liveIds(cb){var ok={};try{var c=sessionStorage.getItem('sg8ids');if(c){c.split(',').forEach(function(x){ok[x]=1});cb(ok);return}}catch(e){}
+ var get=function(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''})};
+ get('/sitemap.xml').then(function(t){var n=(t.match(/sitemap\.xml\?page=\d+/g)||[]).length,p=0;if(!n)return cb(null);
+  (function nx(){if(++p>n){var k=Object.keys(ok);if(k.length<500)return cb(null);try{sessionStorage.setItem('sg8ids',k.join(','))}catch(e){}return cb(ok)}
+   get('/sitemap.xml?page='+p).then(function(x){if(x.indexOf('<loc>')<0)return cb(null);(x.match(/\/items\/\d+/g)||[]).forEach(function(m){ok[m.slice(7)]=1});setTimeout(nx,250)},function(){cb(null)})})()},function(){cb(null)})}
+
 /* ---------- ready-made bundles (מארזים מוכנים): /?packs=1[&budget=a-b][&c=cat] ----------
    data: img/packs.json. "add to cart" puts every item in the store's own flying cart (find_id),
    the gift-wrap choice rides on the first item as its "אריזת מתנה" option. */
@@ -334,6 +350,12 @@ function packs(){
  function run(D){
   var B=D.B,P=D.P,S=B.map(function(b){return {v:Object.keys(b.v)[0],cur:{},w:0}});
   var im=function(id){return P[id][2]};
+  liveIds(function(ok){if(!ok)return;var bad=Object.keys(P).filter(function(id){return !ok[id]});
+   if(!bad.length||bad.length>Object.keys(P).length*.3)return;
+   var g=function(id){return !!ok[id]};
+   B.forEach(function(b,i){Object.keys(b.v).forEach(function(k){var v=b.v[k];v.i=v.i.filter(function(x){return g(x[0])}).map(function(x){return [x[0],x[1].filter(g)]});v.a=v.a.filter(g);
+    var c=S[i].cur[k];if(c)S[i].cur[k]=c.filter(function(x){return g(x.id)}).map(function(x){x.alt=x.alt.filter(g);return x})})});
+   render()});
   function cur(i){var s=S[i],v=B[i].v[s.v];if(!s.cur[s.v])s.cur[s.v]=v.i.map(function(x){return {id:x[0],o:x[0],alt:x[1]}});return s.cur[s.v]}
   function orig(i){return B[i].v[S[i].v].i.reduce(function(a,x){return a+P[x[0]][1]},0)}
   function low(i){return Math.min.apply(null,Object.keys(B[i].v).map(function(k){return B[i].v[k].i.reduce(function(a,x){return a+P[x[0]][1]},0)}))}
@@ -355,7 +377,7 @@ function packs(){
     +'<div class="pk-btns"><button class="pk-btn" type="button" data-a="cart"'+(c.length?'':' disabled')+'>'+ico('cart')+'הוספת המארז לעגלה</button><button class="pk-btn s" type="button" data-a="reset" '+(ed?'':'hidden')+' aria-label="להחזיר למארז המקורי" title="להחזיר למקור">'+IC.undo+'</button></div>'
     +'</div></article>';
    return h}
-  function vis(i){var t=low(i);return (fc==='הכל'||B[i].c===fc)&&t>=PR[fp][1]&&t<=PR[fp][2]}
+  function vis(i){var t=low(i);return B[i].v[S[i].v].i.length>0&&(fc==='הכל'||B[i].c===fc)&&t>=PR[fp][1]&&t<=PR[fp][2]}
   var lim=24;
   function render(){var ids=B.map(function(_,i){return i}).filter(vis).sort(function(a,b){return low(a)-low(b)});
    $('#pkG').innerHTML=ids.slice(0,lim).map(card).join('')||'<p class="pk-none">אין מארזים בטווח הזה. נסו תקציב אחר או תחום אחר.</p>';
@@ -395,7 +417,6 @@ function packs(){
    c.forEach(function(x,j){var key='item_id_'+x.id+(j===0?'=>אריזת מתנה‖'+w[0]:''),row=$$('div#main_cart table tr').filter(function(r){return r.getAttribute('data-id')===key})[0],q=row?(+($('.quantity',row)||{}).textContent||0)+1:1;
     window.find_id(key,P[x.id][0],String(P[x.id][1]),im(x.id),q,1,j===0?'<div>אריזת מתנה: '+w[0]+'</div>':'')});
    var t=$('#pkT');t.innerHTML='<b>"'+esc(B[i].t)+'" נוסף לעגלה</b><span>'+c.length+' פריטים, '+w[0]+'</span><a href="'+CART+'" class="pk-go">לקופה</a>';t.classList.add('on','big');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on','big')},6000);
-   var go=$('.pk-go',t);go.onclick=function(e){var k=$('.special_cart div.checkout a');if(k&&typeof window.submit_checkout==='function'){e.preventDefault();window.submit_checkout();k.click()}};
    setTimeout(cartCount,300)}
   var tt;function toast(m){var t=$('#pkT');t.textContent=m;t.classList.remove('big');t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2800)}
   render();
@@ -540,6 +561,7 @@ function go(){
   if(/layout_contact/.test(b))contact();else if(/layout_page/.test(b))page();
   var m=$('#main');if(m){var s=document.createElement('div');s.className='sg8 sg8-after';s.innerHTML='<div class="w">'+svcBlock()+'</div>';m.appendChild(s)}}
  var wa=document.createElement('div');wa.className='sg8';wa.innerHTML='<a class="wa" href="https://wa.me/97235700922" aria-label="וואטסאפ">'+WA+'</a>';document.body.appendChild(wa);
+ document.addEventListener('click',goCart,true);
  cartCount();setInterval(cartCount,1500);
  H.classList.remove('sg8-wait');
 }
