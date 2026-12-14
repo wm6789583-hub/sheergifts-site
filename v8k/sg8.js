@@ -317,7 +317,17 @@ function goCart(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)ret
  var h=a.getAttribute('href')||'';if(!/\/orders\/sheergifts\/new(?:[#?]|$)/.test(h)||/cart_content/.test(h))return;
  var n=+((($('.total_all_items')||{}).textContent)||0),k=$('.special_cart div.checkout a');
  if(!n||!k||typeof window.submit_checkout!=='function')return;
- e.preventDefault();e.stopPropagation();if(!sgSub){sgSub=1;window.submit_checkout()}k.click()}
+ e.preventDefault();e.stopPropagation();if(sgGo)return;sgGo=1;setTimeout(function(){sgGo=0},8000);note('פותחים את העגלה…',0);
+ if(!sgSub){sgSub=1;window.submit_checkout()}k.click()}
+var sgGo=0;
+/* add to cart: the store adds quietly, so customers tapped again and again. Now: one add per tap, and a clear message */
+var noteT;function note(m,go){var t=$('#sg8Add');if(!t){var w=document.createElement('div');w.className='sg8';w.innerHTML='<div class="toast" id="sg8Add" role="status" aria-live="polite"><span></span><a href="'+CART+'">לקופה</a></div>';document.body.appendChild(w);t=$('#sg8Add')}
+ t.firstChild.textContent=m;t.lastChild.hidden=!go;t.classList.add('on');clearTimeout(noteT);noteT=setTimeout(function(){t.classList.remove('on')},go?4500:8000)}
+var addLock=0;function onAdd(e){var b=e.target.closest&&e.target.closest('.commit_to_real');if(!b)return;
+ if(addLock){e.preventDefault();e.stopImmediatePropagation();return}
+ var tc=$('.total_all_items'),n0=+((tc||{}).textContent||0),bar=$('#sg8BarB');addLock=1;b.classList.add('sg8-busy');if(bar)bar.classList.add('sg8-busy');
+ var tries=0,done=function(){addLock=0;b.classList.remove('sg8-busy');if(bar)bar.classList.remove('sg8-busy')};
+ (function chk(){var n=+(($('.total_all_items')||{}).textContent||0);if(n>n0){cartCount();note('נוסף לעגלה',1);return setTimeout(done,600)}if(++tries<30)setTimeout(chk,100);else done()})()}
 
 /* which items are still on the site, from the store's own sitemap (kept for the visit) */
 function liveIds(cb){var ok={};try{var c=sessionStorage.getItem('sg8ids');if(c){c.split(',').forEach(function(x){ok[x]=1});cb(ok);return}}catch(e){}
@@ -562,8 +572,8 @@ function go(){
   if(/layout_contact/.test(b))contact();else if(/layout_page/.test(b))page();
   var m=$('#main');if(m){var s=document.createElement('div');s.className='sg8 sg8-after';s.innerHTML='<div class="w">'+svcBlock()+'</div>';m.appendChild(s)}}
  var wa=document.createElement('div');wa.className='sg8';wa.innerHTML='<a class="wa" href="https://wa.me/97235700922" aria-label="וואטסאפ">'+WA+'</a>';document.body.appendChild(wa);
- document.addEventListener('click',goCart,true);
- cartCount();setInterval(cartCount,1500);
+ document.addEventListener('click',goCart,true);document.addEventListener('click',onAdd,true);
+ cartCount();setInterval(cartCount,1500);var tcE=$('.total_all_items');if(tcE&&window.MutationObserver)new MutationObserver(cartCount).observe(tcE,{childList:true,characterData:true,subtree:true});
  H.classList.remove('sg8-wait');
 }
 if(document.body)shabbat();else document.addEventListener('DOMContentLoaded',shabbat);

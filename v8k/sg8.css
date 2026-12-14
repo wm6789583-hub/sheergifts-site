@@ -1041,3 +1041,7 @@ html body #sg8Shb p b{color:#D8BD86;font-weight:800}
  .sg8:not(#_) .camp[data-l=fest] .chip{font-size:14px}
  .sg8:not(#_) .camp[data-l=fest] .chip em{display:none}
 }
+
+/* add-to-cart: busy state while the store adds the item (14.12.26) */
+.sg8-busy{opacity:.6;pointer-events:none;cursor:progress}
+#sg8Add a[hidden]{display:none}
