@@ -48,7 +48,7 @@ function footer(){
  +'<div><h4>מתנות</h4><ul><li><a href="'+cat(422536)+'">מתנות מעוצבות</a></li><li><a href="'+cat(403465)+'">קייטרינג בוטיק</a></li><li><a href="'+cat(422572)+'">חגים</a></li><li><a href="/#corp">מתנות לעסקים</a></li></ul></div>'
  +'<div><h4>לבית</h4><ul><li><a href="'+cat(422574)+'">כלי בית</a></li><li><a href="'+cat(422573)+'">יודאיקה</a></li><li><a href="'+cat(422499)+'">אקססוריז לבית</a></li><li><a href="'+cat(423383)+'">תינוקות</a></li></ul></div>'
  +'<div><h4>מידע ושירות</h4><ul><li><a href="/contact">צור קשר</a></li><li><a href="/pages/49332">מדיניות משלוחים</a></li><li><a href="/pages/49331">מדיניות פרטיות</a></li><li><a href="/pages/49380">הצהרת נגישות</a></li></ul></div>'
- +'</div><div class="bot"><span>© שיר מתנות</span><span>תשלום מאובטח · <a href="https://wa.me/97235700922">וואטסאפ</a> · <a href="mailto:sheer.gifts.5@gmail.com">מייל</a></span></div></div></footer>';
+ +'</div><div class="bot"><span>© שיר מתנות</span><span>תשלום מאובטח · <a href="https://wa.me/97235700922">וואטסאפ</a> · <a href="https://www.instagram.com/sheer__gifts/" target="_blank" rel="noopener">אינסטגרם</a> · <a href="mailto:sheer.gifts.5@gmail.com">מייל</a></span></div></div></footer>';
  var bf=$('#bg_footer');if(bf)bf.parentNode.insertBefore(ft,bf.nextSibling);else document.body.appendChild(ft);
 }
 
@@ -180,6 +180,7 @@ function item(){
   +'<div class="bx">'+(catC?'<span class="g8sub">'+esc(catC[1])+'</span>':'')+'<h1>'+esc(title)+'</h1>'+(lead?'<p class="lead">'+esc(lead)+'</p>':'')
   +'<div class="g8price"><small>₪</small>'+fmt(price)+(old&&+old>+price?'<s>₪'+fmt(old)+'</s>':'')+'</div>'
   +'<div class="tags"><span>'+ico('truck')+'שליחויות לכל הארץ · משלוח מיוחד · איסוף עצמי מהחנות</span></div>'
+  +'<a class="g8rate" href="'+GMAP+'" target="_blank" rel="noopener">'+stars()+'<b>4.8</b> בגוגל · 43 ביקורות של לקוחות</a>'
   +'<div class="g8box" id="sg8Box"></div>'
   +'<div class="acc">'
   +'<details open><summary>'+ico('truck')+'משלוח ואיסוף</summary><div class="in"><ul class="dl">'
@@ -564,12 +565,22 @@ function shabbat(){
  check();setInterval(check,60000);
 }
 
+/* Google reviews: real rating and two real reviews from the Maps profile (checked 14.12.26) */
+var GMAP='https://maps.google.com/?cid=16129955443527364068',STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3L2.8 9.5l6.4-.9z"/></svg>';
+function stars(){return '<span class="st" aria-hidden="true">'+STAR+STAR+STAR+STAR+STAR+'</span>'}
+function reviews(){var v=$('#visit');if(!v)return;var s=document.createElement('section');s.className='sec rv';
+ s.innerHTML='<div class="sh"><div><span class="k">מה הלקוחות כותבים</span><h2>4.8 כוכבים בגוגל, מ-43 לקוחות</h2></div><a class="all" href="'+GMAP+'" target="_blank" rel="noopener">לכל הביקורות</a></div>'
+  +'<div class="rvg"><div class="rvs">'+stars()+'<b>4.8</b><span>43 ביקורות בגוגל</span></div>'
+  +'<blockquote>'+stars()+'<p>עסק ותיק ומדהים עם מבחר עצום של מתנות לבית, לגבר, לאישה ולילדים. אריזה ברמה הכי גבוהה בארץ!!! שירות מושלם ומחירים מעולים. מומלץ בחום!</p><cite>רועי י., בגוגל</cite></blockquote>'
+  +'<blockquote>'+stars()+'<p>כל מה שבדמיון קיים שם במציאות, עם ייעוץ מקצועי… אריזה מהמתקדמים במזרח התיכון.</p><cite>עליזה כ., בגוגל</cite></blockquote></div>';
+ v.parentNode.insertBefore(s,v)}
+
 function go(){
  var b=document.body.className,active=null,isCat=/layout_category|search_results/.test(b),isItem=/layout_item\b/.test(b),isOrder=/layout_order/.test(b);
  if(isCat)active=category();
  else if(isItem)active=item();
  header(active);footer();newsletter();
- if(/layout_homepage/.test(b)){if(/[?&]packs=/.test(location.search))packs();else home()}
+ if(/layout_homepage/.test(b)){if(/[?&]packs=/.test(location.search))packs();else{home();reviews()}}
  else if(isOrder)order();
  else if(!isCat&&!isItem){
   if(/layout_contact/.test(b))contact();else if(/layout_page/.test(b))page();
