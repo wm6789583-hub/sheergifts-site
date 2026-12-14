@@ -57,11 +57,12 @@ function fetchDoc(u){return fetch(u,{credentials:'same-origin'}).then(function(r
 function items(d){return $$('.layout_list_item',d).map(function(x){var a=$('a[href*="/items/"]',x),im=$('img',x),h=$('h3',x),p=$('p.price',x);
   var price=p?(p.textContent.replace(/[^\d.,]/g,'').replace(/,/g,'')):'';
   return {href:a?a.getAttribute('href').trim():'#',img:im?(im.getAttribute('src')||im.getAttribute('data-src')||''):'',n:h?h.textContent.trim():'',p:price,c:x.getAttribute('data-category-title')||''}}).filter(function(x){return x.n})}
-function load(id){return fetchDoc('/'+id).then(items)}
+var MEM={};function load(id){if(MEM[id])return MEM[id];var k='sg8r'+id;try{var c=JSON.parse(localStorage.getItem(k)||'null');if(c&&Date.now()-c.t<108e5&&c.l&&c.l.length)return MEM[id]=Promise.resolve(c.l)}catch(e){}return MEM[id]=fetchDoc('/'+id).then(items).then(function(l){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),l:l.slice(0,16)}))}catch(e){}return l},function(e){delete MEM[id];throw e})}
+function near(el,fn){if(!el||!('IntersectionObserver' in window))return fn();var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();fn()}},{rootMargin:'700px 0px'});io.observe(el)}
 function card(p,badge,sub){return '<a class="pc" href="'+esc(p.href)+'"><div class="top">'+(badge?'<span class="bd '+(badge[1]||'')+'">'+badge[0]+'</span>':'<span></span>')+'<span class="sb">'+esc(sub||'')+'</span></div><div class="im"><img src="'+esc(p.img)+'" alt="'+esc(p.n)+'" loading="lazy"></div><h3>'+esc(p.n)+'</h3><div class="pr"><small>₪</small>'+(p.p?Number(p.p).toLocaleString('he-IL'):'')+'</div><span class="cta">לפרטים ורכישה <svg width="22" height="12"><use href="#ar"/></svg></span></a>'}
 function rail(el,id,badge,sub,n){var r=$('#'+el);if(!r)return;r.innerHTML='<p style="padding:20px;color:#6C6A66">טוען מוצרים מהחנות…</p>';
- load(id).then(function(list){r.innerHTML=list.slice(0,n||12).map(function(p){return card(p,badge,sub)}).join('')||'';if(!list.length)r.closest('section').hidden=true})
- .catch(function(){r.closest('section').hidden=true})}
+ near(r.closest('section')||r,function(){load(id).then(function(list){r.innerHTML=list.slice(0,n||12).map(function(p){return card(p,badge,sub)}).join('')||'';if(!list.length)r.closest('section').hidden=true})
+ .catch(function(){r.closest('section').hidden=true})})}
 function arrows(){$$('.sg8 .arw').forEach(function(a){var r=$('#'+a.dataset.for);if(!r)return;var b=a.querySelectorAll('button'),st=function(){return r.clientWidth*.8};b[0].onclick=function(){r.scrollBy({left:st(),behavior:'smooth'})};b[1].onclick=function(){r.scrollBy({left:-st(),behavior:'smooth'})}})}
 
 function home(){
@@ -144,7 +145,7 @@ function category(){
   (bmax<Infinity?find():Promise.resolve(1)).then(function(st){return fill(st)}).then(draw).catch(draw);
  } else draw();
  /* big departments show no total: count it from the last page */
- if(!total&&last>1&&cur===1){var per=list.length;fetchDoc(pageUrl(last)).then(function(d){total=(last-1)*per+items(d).length;draw()}).catch(function(){})}
+ /* (the total is not shown, so the last page is no longer fetched: it cost ~600KB on every category view) */
  more.addEventListener('click',function(e){if(e.target.id!=='sg8MoreB'||busy)return;busy=true;e.target.textContent='טוען…';
   fetchDoc(pageUrl(next)).then(function(d){var a=items(d);list=list.concat(BG?take(a):a);if(BG&&!a.length)done=true;next++;busy=false;draw()}).catch(function(){busy=false;e.target.textContent='להציג עוד'})});
  var go2=function(v){location.href=sortUrl(v)};
@@ -245,7 +246,7 @@ function item(){
   st.addEventListener('touchend',function(e){if(sx===null||imgs.length<2)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))set(dx>0?k+1:k-1)});
   set(i);z.querySelector('.zx').focus()}
  if(catC){var me=(location.pathname.match(/\/items\/(\d+)/)||[])[1],r=$('#sg8Same');r.innerHTML='<p style="padding:20px;color:#6C6A66">טוען מוצרים מהחנות…</p>';
-  load(idOf(catC[0])).then(function(list){list=list.filter(function(p){return !me||p.href.indexOf('/items/'+me)<0}).slice(0,12);r.innerHTML=list.map(function(p){return card(p,null,catC[1])}).join('');if(!list.length)$('#sg8SameS').hidden=true}).catch(function(){$('#sg8SameS').hidden=true})}
+  near(r,function(){load(idOf(catC[0])).then(function(list){list=list.filter(function(p){return !me||p.href.indexOf('/items/'+me)<0}).slice(0,12);r.innerHTML=list.map(function(p){return card(p,null,catC[1])}).join('');if(!list.length)$('#sg8SameS').hidden=true}).catch(function(){$('#sg8SameS').hidden=true})})}
  arrows();
  var bar=document.createElement('div');bar.className='sg8';bar.innerHTML='<div class="mbar" id="sg8Bar"><span class="p"><small>₪</small>'+fmt(price)+'</span><button type="button" class="g8btn ink" id="sg8BarB">'+ico('cart')+'הוספה לעגלה</button></div>';document.body.appendChild(bar);
  $('#sg8BarB').onclick=function(){var b=$('#sg8Box .commit_to_real')||$('#sg8Box #big_buy_now_link');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.click()}};
