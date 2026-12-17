@@ -1058,3 +1058,10 @@ html.sg8-order .sg8-ph{padding-top:22px!important}
 .sg8:not(#_) .rv blockquote p{margin:10px 0 12px;font-size:17px;line-height:1.6}.sg8:not(#_) .rv cite{font-style:normal;color:#6C6A66;font-size:15px}
 .sg8:not(#_) .g8rate{display:inline-flex;align-items:center;gap:8px;margin:2px 0 14px;color:#3d3a37;font-size:15px;text-decoration:none}.sg8:not(#_) .g8rate b{color:#231F20}
 @media(max-width:820px){.sg8:not(#_) .rvg{grid-template-columns:1fr}.sg8:not(#_) .rvs{flex-direction:row;align-items:center;flex-wrap:wrap;padding:18px}.sg8:not(#_) .rvs b{font-size:34px}}
+
+/* city list was squashed to 50px by the fixed-height rule above, so customers could not pick a city (17.12.26) */
+html.sg8-order body #selectsHook label#city-picker>div>div.konimbo-ui__search-select__options-container{height:auto!important;max-height:340px!important;top:54px!important;right:0;left:0;background:#fff!important;border:1.5px solid var(--line)!important;border-radius:12px!important;box-shadow:0 12px 30px rgb(0 0 0 / .14)!important;z-index:1000!important;overflow:hidden!important}
+html.sg8-order body #selectsHook label#city-picker .konimbo-ui__search-select__options-inner-container{height:auto!important;max-height:280px!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+html.sg8-order body #selectsHook label#city-picker .konimbo-ui__search-select__option{display:block!important;padding:12px 16px!important;font-size:16px!important;line-height:1.3!important;cursor:pointer;border-bottom:1px solid #f1ece3}
+html.sg8-order body #selectsHook label#city-picker .konimbo-ui__search-select__option:hover{background:#FAF7F2}
+html.sg8-order body #selectsHook label#city-picker .konimbo-ui__search-select__options-container input{height:46px!important;margin:8px!important;width:calc(100% - 16px)!important;border:1.5px solid var(--line)!important;border-radius:10px!important;padding:0 12px!important;font-size:16px!important}
