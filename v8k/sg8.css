@@ -1069,3 +1069,7 @@ html.sg8-order body #selectsHook label#city-picker .konimbo-ui__search-select__o
 /* coupon title sat on the coupon box with no gap (17.12.26) */
 html.sg8-order #layout_order .cart_coupon{padding-top:20px!important}
 html.sg8-order #layout_order .cart_coupon .cart_coupon_text{display:block!important;margin:0 0 10px!important;line-height:1.5!important;font-size:16px!important;font-weight:700!important;padding:0!important}
+/* the store's own inline style fixes each coupon row at 24px and floats it, so the rows overlap */
+html.sg8-order body #layout_order .cart_coupon>p>span{float:none!important;display:block!important;height:auto!important;width:100%!important;max-width:none!important;border:0!important;margin:0 0 12px!important;line-height:1.5!important}
+html.sg8-order body #layout_order .cart_coupon>p>span:not(.cart_coupon_text):not([class*=field]){font-size:16px!important;font-weight:700!important;margin-bottom:8px!important}
+html.sg8-order body #layout_order .cart_coupon>p>span[class*=field]{margin-bottom:16px!important}
