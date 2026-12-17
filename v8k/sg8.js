@@ -289,8 +289,19 @@ function order(){
  var sel=$('#order_shipping_option_id'),sd=$('.shipping_details');
  if(sd&&!$('#sg8Pick')){var n=document.createElement('div');n.id='sg8Pick';n.className='sg8-pick';n.innerHTML='<b>איסוף עצמי מהחנות</b><span>מרדכי אנילביץ 8, בני ברק · א׳–ה׳ 10:00–19:00 · ג׳ עד 16:00 · ה׳ גם 20:00–22:00</span><span>נודיע לכם כשההזמנה מוכנה לאיסוף.</span>';sd.parentNode.insertBefore(n,sd)}
  var AD='#order_city,#order_street,#order_street_number,#order_apartment,#order_zip_code,#order_post_office_box,#order_note,#additional_input750532,#additional_input853081,#additional_input853082';
- var mode=function(){if(!sel)return;var o=sel.options[sel.selectedIndex],pick=!!o&&/איסוף עצמי/.test(o.text);H.classList.toggle('sg8-pickup',pick);
-  if(!pick)$$(AD).forEach(function(i){if(i.value==='1')i.value=''})};
+ /* pickup (17.12.26): the store now rejects the "1" address (zip "1" is invalid) and Konimbo's city module blocks the
+    order while its hidden city picker still says "בחר עיר". For pickup we send the shop's own address and mark the city. */
+ var SHOP={order_city:'בני ברק',order_street:'מרדכי אנילביץ',order_street_number:'8',order_zip_code:'5148037',order_apartment:'',order_post_office_box:''};
+ var isPick=function(){var o=sel&&sel.options[sel.selectedIndex];return !!o&&/איסוף עצמי/.test(o.text)};
+ var fillShop=function(){Object.keys(SHOP).forEach(function(id){var i=document.getElementById(id);if(i&&(i.value==='1'||i.value===''||/איסוף עצמי/.test(i.value)))i.value=SHOP[id]});
+  var nt=$('#order_note');if(nt&&nt.value==='1')nt.value='';
+  var cv=$('#city-picker span.konimbo-ui__search-select__value');if(cv&&cv.textContent.trim()==='בחר עיר'){cv.textContent='בני ברק';faked=1}};
+ var faked=0,unfill=function(){if(!faked)return;faked=0;var cv=$('#city-picker span.konimbo-ui__search-select__value');if(cv&&cv.textContent.trim()==='בני ברק')cv.textContent='בחר עיר';
+  Object.keys(SHOP).forEach(function(id){var i=document.getElementById(id);if(i&&SHOP[id]&&i.value===SHOP[id])i.value=''})};
+ var mode=function(){if(!sel)return;var pick=isPick();H.classList.toggle('sg8-pickup',pick);
+  if(pick)fillShop();else{unfill();$$(AD).forEach(function(i){if(i.value==='1'||(i.id==='order_city'&&/איסוף עצמי/.test(i.value)))i.value=''})}};
+ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='new_order'&&isPick())fillShop()},true);
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.payment_by_card_button,.payment_by_phone_button')&&isPick())fillShop()},true);
  if(sel){sel.addEventListener('change',function(){setTimeout(mode,30)});if(window.jQuery)jQuery(sel).on('change',function(){setTimeout(mode,30)})}
  setTimeout(mode,300);setInterval(mode,1500);
  /* clear summary: shipping, total and payments in plain words */
